@@ -1211,7 +1211,7 @@
         "Allow deleting feed with confirmation",
         "Accessible from Settings page"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F092",

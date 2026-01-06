@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { ImportOpmlDialog } from "@/components/import-opml-dialog"
+import { ManageFeedsDialog } from "@/components/manage-feeds-dialog"
 
 interface UserPrefs {
   id: number
@@ -200,6 +201,26 @@ export default function SettingsPage() {
                   <SelectItem value="modal">Full Screen</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Feed Management</CardTitle>
+            <CardDescription>
+              Edit, organize, or remove your RSS feeds
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label>Manage Feeds</Label>
+                <p className="text-sm text-muted-foreground">
+                  Rename, move, or delete feeds
+                </p>
+              </div>
+              <ManageFeedsDialog />
             </div>
           </CardContent>
         </Card>
