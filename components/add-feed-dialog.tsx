@@ -159,14 +159,16 @@ export function AddFeedDialog({ trigger, folders = [], onFeedAdded, open: contro
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger asChild>
-        {trigger ?? (
-          <Button variant="outline" size="sm">
-            <RssIcon data-icon="inline-start" />
-            Add Feed
-          </Button>
-        )}
-      </DialogTrigger>
+      {!isControlled && (
+        <DialogTrigger asChild>
+          {trigger ?? (
+            <Button variant="outline" size="sm">
+              <RssIcon data-icon="inline-start" />
+              Add Feed
+            </Button>
+          )}
+        </DialogTrigger>
+      )}
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Add Feed</DialogTitle>

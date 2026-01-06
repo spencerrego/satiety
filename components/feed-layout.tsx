@@ -241,7 +241,7 @@ export function FeedLayout({
       id={PANEL_STORAGE_KEY}
       className="h-full"
     >
-      <ResizablePanel defaultSize={40} minSize={25} maxSize={60}>
+      <ResizablePanel defaultSize={40} minSize={30} maxSize={60}>
         <div className="flex flex-col h-full">
           <ArticleListHeader
             title={title}
