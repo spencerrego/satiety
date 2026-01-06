@@ -69,7 +69,7 @@
         "Verify all tables created in Neon dashboard",
         "Verify indexes are created"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F005",
