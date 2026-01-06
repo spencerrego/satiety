@@ -31,57 +31,61 @@ function formatRelativeTime(date: Date | null): string {
   return "Just now"
 }
 
-export function ArticleRow({ article, isSelected, onClick }: ArticleRowProps) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "flex flex-col gap-1 px-4 py-3 text-left transition-colors border-b border-border/50 hover:bg-muted/50",
-        isSelected && "bg-muted",
-        !article.isRead && "bg-primary/5"
-      )}
-    >
-      <div className="flex items-start gap-2">
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            {!article.isRead && (
-              <span className="size-2 rounded-full bg-primary shrink-0" />
-            )}
-            <span className={cn(
-              "font-medium truncate",
-              article.isRead && "text-muted-foreground"
-            )}>
-              {article.title}
+export const ArticleRow = React.forwardRef<HTMLDivElement, ArticleRowProps>(
+  function ArticleRow({ article, isSelected, onClick }, ref) {
+    return (
+      <div ref={ref}>
+        <button
+          type="button"
+          onClick={onClick}
+          className={cn(
+            "w-full flex flex-col gap-1 px-4 py-3 text-left transition-colors border-b border-border/50 hover:bg-muted/50",
+            isSelected && "bg-muted",
+            !article.isRead && "bg-primary/5"
+          )}
+        >
+          <div className="flex items-start gap-2">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                {!article.isRead && (
+                  <span className="size-2 rounded-full bg-primary shrink-0" />
+                )}
+                <span className={cn(
+                  "font-medium truncate",
+                  article.isRead && "text-muted-foreground"
+                )}>
+                  {article.title}
+                </span>
+                {article.isStarred && (
+                  <StarIcon className="size-3.5 text-yellow-500 fill-yellow-500 shrink-0" />
+                )}
+              </div>
+            </div>
+            <span className="text-xs text-muted-foreground shrink-0">
+              {formatRelativeTime(article.publishedAt)}
             </span>
-            {article.isStarred && (
-              <StarIcon className="size-3.5 text-yellow-500 fill-yellow-500 shrink-0" />
+          </div>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            {article.feedFaviconUrl && (
+              <img
+                src={article.feedFaviconUrl}
+                alt=""
+                className="size-4 rounded"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none"
+                }}
+              />
+            )}
+            <span className="truncate">{article.feedTitle}</span>
+            {article.summary && (
+              <>
+                <span className="text-border">·</span>
+                <span className="truncate opacity-75">{article.summary}</span>
+              </>
             )}
           </div>
-        </div>
-        <span className="text-xs text-muted-foreground shrink-0">
-          {formatRelativeTime(article.publishedAt)}
-        </span>
+        </button>
       </div>
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        {article.feedFaviconUrl && (
-          <img
-            src={article.feedFaviconUrl}
-            alt=""
-            className="size-4 rounded"
-            onError={(e) => {
-              e.currentTarget.style.display = "none"
-            }}
-          />
-        )}
-        <span className="truncate">{article.feedTitle}</span>
-        {article.summary && (
-          <>
-            <span className="text-border">·</span>
-            <span className="truncate opacity-75">{article.summary}</span>
-          </>
-        )}
-      </div>
-    </button>
-  )
-}
+    )
+  }
+)

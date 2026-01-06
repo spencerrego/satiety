@@ -12,6 +12,7 @@ interface ArticleListProps {
   onSelect?: (article: ArticleWithFeed) => void
   emptyMessage?: string
   emptyAction?: React.ReactNode
+  setArticleRef?: (id: number, ref: HTMLDivElement | null) => void
 }
 
 export function ArticleList({
@@ -20,6 +21,7 @@ export function ArticleList({
   onSelect,
   emptyMessage,
   emptyAction,
+  setArticleRef,
 }: ArticleListProps) {
   if (articles.length === 0) {
     return <ArticleListEmpty message={emptyMessage} action={emptyAction} />
@@ -34,6 +36,7 @@ export function ArticleList({
             article={article}
             isSelected={selectedId === article.id}
             onClick={() => onSelect?.(article)}
+            ref={(ref: HTMLDivElement | null) => setArticleRef?.(article.id, ref)}
           />
         ))}
       </div>

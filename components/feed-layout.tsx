@@ -11,6 +11,7 @@ import { ArticleList } from "@/components/article-list"
 import { ArticleListHeader } from "@/components/article-list-header"
 import { ArticleListSkeleton } from "@/components/article-list-skeleton"
 import { ArticleReader } from "@/components/article-reader"
+import { useKeyboardNavigation } from "@/hooks/use-keyboard-navigation"
 import type { ArticleWithFeed } from "@/lib/db/queries/articles"
 
 const PANEL_STORAGE_KEY = "satiety-panel-sizes"
@@ -39,10 +40,14 @@ export function FeedLayout({
   emptyAction,
 }: FeedLayoutProps) {
   const [selectedArticle, setSelectedArticle] = React.useState<ArticleWithFeed | null>(null)
+  const [selectedIndex, setSelectedIndex] = React.useState(-1)
   const [isExtracting, setIsExtracting] = React.useState(false)
+  const articleRefs = React.useRef<Map<number, HTMLDivElement>>(new Map())
 
   const handleArticleSelect = React.useCallback(async (article: ArticleWithFeed) => {
     setSelectedArticle(article)
+    const index = articles.findIndex((a) => a.id === article.id)
+    setSelectedIndex(index)
 
     if (!article.isRead) {
       try {
@@ -58,7 +63,33 @@ export function FeedLayout({
         console.error("Failed to mark as read:", error)
       }
     }
+  }, [articles])
+
+  const handleIndexSelect = React.useCallback((index: number) => {
+    setSelectedIndex(index)
+    const article = articles[index]
+    if (article) {
+      const ref = articleRefs.current.get(article.id)
+      ref?.scrollIntoView({ block: "nearest", behavior: "smooth" })
+    }
+  }, [articles])
+
+  const handleOpen = React.useCallback((article: ArticleWithFeed) => {
+    handleArticleSelect(article)
+  }, [handleArticleSelect])
+
+  const handleClose = React.useCallback(() => {
+    setSelectedArticle(null)
   }, [])
+
+  useKeyboardNavigation({
+    items: articles,
+    selectedIndex,
+    onSelect: handleIndexSelect,
+    onOpen: handleOpen,
+    onClose: handleClose,
+    enabled: !isLoading && articles.length > 0,
+  })
 
   const handleToggleStar = React.useCallback(async () => {
     if (!selectedArticle) return
@@ -121,6 +152,14 @@ export function FeedLayout({
     }
   }, [selectedArticle])
 
+  const setArticleRef = React.useCallback((id: number, ref: HTMLDivElement | null) => {
+    if (ref) {
+      articleRefs.current.set(id, ref)
+    } else {
+      articleRefs.current.delete(id)
+    }
+  }, [])
+
   const unreadCount = articles.filter((a) => !a.isRead).length
 
   return (
@@ -144,10 +183,11 @@ export function FeedLayout({
           ) : (
             <ArticleList
               articles={articles}
-              selectedId={selectedArticle?.id}
+              selectedId={selectedIndex >= 0 ? articles[selectedIndex]?.id : selectedArticle?.id}
               onSelect={handleArticleSelect}
               emptyMessage={emptyMessage}
               emptyAction={emptyAction}
+              setArticleRef={setArticleRef}
             />
           )}
         </div>

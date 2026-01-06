@@ -876,7 +876,7 @@
         "Update selected article index",
         "Scroll selected article into view"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F065",
@@ -888,7 +888,7 @@
         "Open article in reader panel/modal",
         "Mark article as read"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F066",
@@ -900,7 +900,7 @@
         "Close reader panel/modal",
         "Return focus to article list"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F067",
