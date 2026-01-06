@@ -520,7 +520,7 @@
         "Render article-reader inside right panel",
         "Scroll to top when article changes"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F038",
