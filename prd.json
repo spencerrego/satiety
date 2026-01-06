@@ -1044,7 +1044,7 @@
         "Update UI to reflect all read",
         "Show toast notification"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F079",

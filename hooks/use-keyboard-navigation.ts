@@ -15,6 +15,7 @@ interface UseKeyboardNavigationOptions<T> {
   onExtractContent?: (item: T) => void
   onToggleFullscreen?: () => void
   onRefresh?: () => void
+  onMarkAllRead?: () => void
   enabled?: boolean
 }
 
@@ -31,6 +32,7 @@ export function useKeyboardNavigation<T>({
   onExtractContent,
   onToggleFullscreen,
   onRefresh,
+  onMarkAllRead,
   enabled = true,
 }: UseKeyboardNavigationOptions<T>) {
   React.useEffect(() => {
@@ -120,12 +122,19 @@ export function useKeyboardNavigation<T>({
           e.preventDefault()
           onRefresh?.()
           break
+
+        case "A":
+          if (e.shiftKey) {
+            e.preventDefault()
+            onMarkAllRead?.()
+          }
+          break
       }
     }
 
     document.addEventListener("keydown", handleKeyDown)
     return () => document.removeEventListener("keydown", handleKeyDown)
-  }, [enabled, items, selectedIndex, onSelect, onOpen, onClose, onToggleStar, onToggleRead, onToggleReadLater, onOpenOriginal, onExtractContent, onToggleFullscreen, onRefresh])
+  }, [enabled, items, selectedIndex, onSelect, onOpen, onClose, onToggleStar, onToggleRead, onToggleReadLater, onOpenOriginal, onExtractContent, onToggleFullscreen, onRefresh, onMarkAllRead])
 
   const scrollToSelected = React.useCallback((element: HTMLElement | null) => {
     element?.scrollIntoView({ block: "nearest", behavior: "smooth" })
