@@ -5,6 +5,7 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import { CommandPalette } from "@/components/command-palette"
 import { AddFeedDialog } from "@/components/add-feed-dialog"
+import { ShortcutsDialog } from "@/components/shortcuts-dialog"
 import { useGoShortcuts } from "@/hooks/use-go-shortcuts"
 import { useGlobalShortcuts } from "@/hooks/use-global-shortcuts"
 import type { FolderWithFeeds, FeedWithCount } from "@/lib/db/queries/feeds"
@@ -27,10 +28,12 @@ export function SidebarWrapper({
   children,
 }: SidebarWrapperProps) {
   const [addFeedOpen, setAddFeedOpen] = React.useState(false)
+  const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
 
   useGoShortcuts()
   useGlobalShortcuts({
     onAddFeed: () => setAddFeedOpen(true),
+    onShowHelp: () => setShortcutsOpen(true),
   })
 
   const allFeeds = React.useMemo(() => {
@@ -60,6 +63,10 @@ export function SidebarWrapper({
         folders={folderList}
         open={addFeedOpen}
         onOpenChange={setAddFeedOpen}
+      />
+      <ShortcutsDialog
+        open={shortcutsOpen}
+        onOpenChange={setShortcutsOpen}
       />
     </SidebarProvider>
   )

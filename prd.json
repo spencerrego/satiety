@@ -1068,7 +1068,7 @@
         "Listen for ? key globally",
         "Open shortcuts dialog"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F081",
