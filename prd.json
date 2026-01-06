@@ -913,7 +913,7 @@
         "Update UI immediately (optimistic)",
         "Show toast notification"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F068",

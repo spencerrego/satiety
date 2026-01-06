@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { InboxIcon } from "lucide-react"
+import { toast } from "sonner"
 import {
   ResizablePanelGroup,
   ResizablePanel,
@@ -82,31 +83,42 @@ export function FeedLayout({
     setSelectedArticle(null)
   }, [])
 
+  const handleToggleStar = React.useCallback(async (article?: ArticleWithFeed) => {
+    const targetArticle = article || selectedArticle
+    if (!targetArticle) return
+
+    const newStarred = !targetArticle.isStarred
+    const updateSelectedIfMatches = (starred: boolean) => {
+      if (targetArticle.id === selectedArticle?.id) {
+        setSelectedArticle((prev) => prev ? { ...prev, isStarred: starred } : null)
+      }
+    }
+
+    updateSelectedIfMatches(newStarred)
+
+    try {
+      await fetch(`/api/articles/${targetArticle.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isStarred: newStarred }),
+      })
+      toast.success(newStarred ? "Article starred" : "Article unstarred")
+    } catch (error) {
+      console.error("Failed to toggle star:", error)
+      updateSelectedIfMatches(!newStarred)
+      toast.error("Failed to update article")
+    }
+  }, [selectedArticle])
+
   useKeyboardNavigation({
     items: articles,
     selectedIndex,
     onSelect: handleIndexSelect,
     onOpen: handleOpen,
     onClose: handleClose,
+    onToggleStar: handleToggleStar,
     enabled: !isLoading && articles.length > 0,
   })
-
-  const handleToggleStar = React.useCallback(async () => {
-    if (!selectedArticle) return
-
-    try {
-      await fetch(`/api/articles/${selectedArticle.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ isStarred: !selectedArticle.isStarred }),
-      })
-      setSelectedArticle((prev) =>
-        prev ? { ...prev, isStarred: !prev.isStarred } : null
-      )
-    } catch (error) {
-      console.error("Failed to toggle star:", error)
-    }
-  }, [selectedArticle])
 
   const handleToggleReadLater = React.useCallback(async () => {
     if (!selectedArticle) return
