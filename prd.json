@@ -128,7 +128,7 @@
         "Verify dark theme colors are applied",
         "Verify all UI components render correctly in dark mode"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F009",
