@@ -452,7 +452,7 @@
         "Show skeleton rows matching article-row layout",
         "Animate with pulse"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F033",
