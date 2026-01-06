@@ -1157,7 +1157,7 @@
         "Add retry button",
         "Log error for debugging"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F088",
