@@ -428,7 +428,7 @@
         "Add 'Mark all as read' button",
         "Add refresh button for feed views"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F031",
