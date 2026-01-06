@@ -116,7 +116,7 @@
         "Install sheet component",
         "Install sonner (toast) component"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F008",
