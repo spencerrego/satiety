@@ -743,7 +743,7 @@
         "Show Read Later with read later count",
         "Highlight active view"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F055",
@@ -758,7 +758,7 @@
         "Show feeds inside folder with individual counts",
         "Highlight active folder/feed"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F056",
@@ -771,7 +771,7 @@
         "Render feed list with unread counts",
         "Highlight active feed"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F057",
@@ -783,7 +783,7 @@
         "Add 'Add Feed' button that opens dialog",
         "Add 'Settings' link to /settings"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F058",
@@ -796,7 +796,7 @@
         "Feed items link to /feed/[id]",
         "Navigation updates URL and content"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F059",

@@ -1,17 +1,26 @@
-"use client"
+import { getFeedsWithCounts } from "@/lib/db/queries/feeds"
+import { getArticleCounts } from "@/lib/db/queries/articles"
+import { SidebarWrapper } from "@/components/sidebar-wrapper"
 
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
-import { AppSidebar } from "@/components/app-sidebar"
-
-export default function ReaderLayout({
+export default async function ReaderLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const [feedsData, counts] = await Promise.all([
+    getFeedsWithCounts(),
+    getArticleCounts(),
+  ])
+
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>{children}</SidebarInset>
-    </SidebarProvider>
+    <SidebarWrapper
+      folders={feedsData.folders}
+      uncategorizedFeeds={feedsData.uncategorized}
+      unreadCount={counts.unread}
+      starredCount={counts.starred}
+      readLaterCount={counts.readLater}
+    >
+      {children}
+    </SidebarWrapper>
   )
 }
