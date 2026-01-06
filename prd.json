@@ -1129,7 +1129,7 @@
         "Add to sidebar feed items",
         "Include: Refresh, Mark all as read, Edit, Unsubscribe"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F086",

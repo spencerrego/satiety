@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { FolderIcon, ChevronRightIcon, RssIcon } from "lucide-react"
 
 import {
@@ -21,6 +21,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import { FeedContextMenu } from "@/components/feed-context-menu"
 import type { FolderWithFeeds } from "@/lib/db/queries/feeds"
 
 interface SidebarFoldersProps {
@@ -29,6 +30,11 @@ interface SidebarFoldersProps {
 
 export function SidebarFolders({ folders }: SidebarFoldersProps) {
   const pathname = usePathname()
+  const router = useRouter()
+
+  const handleRefresh = () => {
+    router.refresh()
+  }
 
   if (folders.length === 0) {
     return (
@@ -68,31 +74,33 @@ export function SidebarFolders({ folders }: SidebarFoldersProps) {
                   <SidebarMenuSub>
                     {feeds.map((feed) => (
                       <SidebarMenuSubItem key={feed.id}>
-                        <SidebarMenuSubButton
-                          asChild
-                          isActive={pathname === `/feed/${feed.id}`}
-                        >
-                          <Link href={`/feed/${feed.id}`}>
-                            {feed.faviconUrl ? (
-                              <img
-                                src={feed.faviconUrl}
-                                alt=""
-                                className="h-4 w-4 rounded"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = "none"
-                                }}
-                              />
-                            ) : (
-                              <RssIcon className="h-4 w-4" />
-                            )}
-                            <span className="truncate">{feed.title}</span>
-                            {feed.unreadCount > 0 && (
-                              <span className="ml-auto text-xs text-muted-foreground">
-                                {feed.unreadCount}
-                              </span>
-                            )}
-                          </Link>
-                        </SidebarMenuSubButton>
+                        <FeedContextMenu feed={feed} onRefresh={handleRefresh}>
+                          <SidebarMenuSubButton
+                            asChild
+                            isActive={pathname === `/feed/${feed.id}`}
+                          >
+                            <Link href={`/feed/${feed.id}`}>
+                              {feed.faviconUrl ? (
+                                <img
+                                  src={feed.faviconUrl}
+                                  alt=""
+                                  className="h-4 w-4 rounded"
+                                  onError={(e) => {
+                                    e.currentTarget.style.display = "none"
+                                  }}
+                                />
+                              ) : (
+                                <RssIcon className="h-4 w-4" />
+                              )}
+                              <span className="truncate">{feed.title}</span>
+                              {feed.unreadCount > 0 && (
+                                <span className="ml-auto text-xs text-muted-foreground">
+                                  {feed.unreadCount}
+                                </span>
+                              )}
+                            </Link>
+                          </SidebarMenuSubButton>
+                        </FeedContextMenu>
                       </SidebarMenuSubItem>
                     ))}
                   </SidebarMenuSub>
