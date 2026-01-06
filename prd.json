@@ -386,7 +386,7 @@
         "Return feeds with unreadCount computed",
         "Group by folder"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F028",
