@@ -1,9 +1,25 @@
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getArticles } from "@/lib/db/queries/articles"
 import { getFeedById } from "@/lib/db/queries/feeds"
 import { FeedPageClient } from "@/components/feed-page-client"
 
 type Params = Promise<{ id: string }>
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { id } = await params
+  const feedId = parseInt(id, 10)
+  
+  if (isNaN(feedId)) {
+    return { title: "Feed Not Found" }
+  }
+
+  const feed = await getFeedById(feedId)
+  
+  return {
+    title: feed?.title ?? "Feed",
+  }
+}
 
 export default async function FeedPage({ params }: { params: Params }) {
   const { id } = await params

@@ -1,5 +1,10 @@
+import type { Metadata } from "next"
 import { getArticles } from "@/lib/db/queries/articles"
 import { FeedPageClient } from "@/components/feed-page-client"
+
+export const metadata: Metadata = {
+  title: "Read Later",
+}
 
 export default async function ReadLaterPage() {
   const articles = await getArticles({ isReadLater: true })

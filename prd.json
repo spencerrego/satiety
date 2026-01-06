@@ -1249,7 +1249,7 @@
         "Show unread count in title (e.g., '(12) Inbox - Satiety')",
         "Add proper meta description"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F095",

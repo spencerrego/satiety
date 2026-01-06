@@ -16,8 +16,11 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Satiety",
-  description: "A Linear-inspired RSS/Atom feed aggregator",
+  title: {
+    default: "Satiety",
+    template: "%s - Satiety",
+  },
+  description: "A Linear-inspired RSS/Atom feed aggregator with full keyboard navigation, command palette, and clean reading experience",
 }
 
 export default function RootLayout({
