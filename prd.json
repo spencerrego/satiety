@@ -546,7 +546,7 @@
         "Persist preference to userPrefs",
         "Render appropriate reader based on mode"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F040",
