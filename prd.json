@@ -42,7 +42,7 @@
         "Create lib/db/index.ts with Drizzle client",
         "Create drizzle.config.ts"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F003",
