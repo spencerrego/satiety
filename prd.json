@@ -558,7 +558,7 @@
         "Implement GET handler",
         "Return article with full content"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F041",
@@ -571,7 +571,7 @@
         "Set readAt timestamp when marking as read",
         "Return updated article"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F042",
