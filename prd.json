@@ -358,7 +358,7 @@
         "Run seed script",
         "Verify feeds appear in sidebar"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F026",
