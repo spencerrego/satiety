@@ -478,7 +478,7 @@
         "Display article content with proper typography",
         "Display action buttons"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F035",
@@ -493,7 +493,7 @@
         "Style links with proper color",
         "Ensure readable line length"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F036",
