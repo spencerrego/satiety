@@ -83,7 +83,7 @@
         "Verify can parse Atom feed",
         "Verify can parse JSON feed"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F006",
