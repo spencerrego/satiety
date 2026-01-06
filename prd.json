@@ -1169,7 +1169,7 @@
         "Handle root-level errors",
         "Show recovery options"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F089",
