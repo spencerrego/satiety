@@ -508,7 +508,7 @@
         "Persist panel sizes to localStorage",
         "Show empty state when no article selected"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F037",
