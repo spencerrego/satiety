@@ -16,8 +16,6 @@ import { ArticleModal } from "@/components/article-modal"
 import { useKeyboardNavigation } from "@/hooks/use-keyboard-navigation"
 import type { ArticleWithFeed } from "@/lib/db/queries/articles"
 
-const PANEL_STORAGE_KEY = "satiety-panel-sizes-v2"
-
 interface FeedLayoutProps {
   title: string
   articles: ArticleWithFeed[]
@@ -238,10 +236,9 @@ export function FeedLayout({
   return (
     <ResizablePanelGroup
       orientation="horizontal"
-      id={PANEL_STORAGE_KEY}
       className="h-full"
     >
-      <ResizablePanel defaultSize={50} minSize={35} maxSize={70}>
+      <ResizablePanel id="article-list-panel-v2" defaultSize={50} minSize={35} maxSize={70}>
         <div className="flex flex-col h-full">
           <ArticleListHeader
             title={title}
@@ -272,7 +269,7 @@ export function FeedLayout({
 
       <ResizableHandle withHandle />
 
-      <ResizablePanel defaultSize={50} minSize={30}>
+      <ResizablePanel id="article-reader-panel-v2" defaultSize={50} minSize={30}>
         {selectedArticle && !isFullscreen ? (
           <ArticleReader
             article={selectedArticle}
