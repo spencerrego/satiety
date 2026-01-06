@@ -1237,7 +1237,7 @@
         "Show spinner while refreshing feed",
         "Show spinner while extracting content"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F094",
