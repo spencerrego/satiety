@@ -8,7 +8,6 @@ interface ArticlePanelProps {
   article: ArticleWithFeed
   onToggleStar?: () => void
   onToggleReadLater?: () => void
-  onOpenOriginal?: () => void
   onExtractContent?: () => void
   isExtracting?: boolean
 }
@@ -17,7 +16,6 @@ export function ArticlePanel({
   article,
   onToggleStar,
   onToggleReadLater,
-  onOpenOriginal,
   onExtractContent,
   isExtracting,
 }: ArticlePanelProps) {
@@ -35,7 +33,6 @@ export function ArticlePanel({
         article={article}
         onToggleStar={onToggleStar}
         onToggleReadLater={onToggleReadLater}
-        onOpenOriginal={onOpenOriginal}
         onExtractContent={onExtractContent}
         isExtracting={isExtracting}
       />

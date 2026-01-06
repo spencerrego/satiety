@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { getArticles } from "@/lib/db/queries/articles"
+import { getUserPrefs } from "@/lib/db/queries/user-prefs"
 import { FeedPageClient } from "@/components/feed-page-client"
 
 export const metadata: Metadata = {
@@ -7,7 +8,8 @@ export const metadata: Metadata = {
 }
 
 export default async function AllArticlesPage() {
-  const articles = await getArticles({})
+  const prefs = await getUserPrefs()
+  const articles = await getArticles({ hideShorts: prefs.hideShorts })
 
   return (
     <FeedPageClient

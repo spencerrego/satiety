@@ -238,8 +238,8 @@ export function FeedLayout({
       orientation="horizontal"
       className="h-full"
     >
-      <ResizablePanel id="article-list-panel-v2" defaultSize={50} minSize={35} maxSize={70}>
-        <div className="flex flex-col h-full">
+      <ResizablePanel id="article-list-panel-v2" defaultSize={40} minSize={15}>
+        <div className="flex flex-col h-full overflow-hidden">
           <ArticleListHeader
             title={title}
             count={unreadCount}
@@ -248,43 +248,46 @@ export function FeedLayout({
             onMarkAllRead={onMarkAllRead}
             isRefreshing={isRefreshing}
           />
-          {isLoading ? (
-            <ArticleListSkeleton />
-          ) : (
-            <ArticleList
-              articles={articles}
-              selectedId={selectedIndex >= 0 ? articles[selectedIndex]?.id : selectedArticle?.id}
-              onSelect={handleArticleSelect}
-              onToggleRead={handleToggleRead}
-              onToggleStar={handleToggleStar}
-              onToggleReadLater={handleToggleReadLater}
-              onOpenOriginal={handleOpenOriginal}
-              emptyMessage={emptyMessage}
-              emptyAction={emptyAction}
-              setArticleRef={setArticleRef}
-            />
-          )}
+          <div className="flex-1 min-h-0">
+            {isLoading ? (
+              <ArticleListSkeleton />
+            ) : (
+              <ArticleList
+                articles={articles}
+                selectedId={selectedIndex >= 0 ? articles[selectedIndex]?.id : selectedArticle?.id}
+                onSelect={handleArticleSelect}
+                onToggleRead={handleToggleRead}
+                onToggleStar={handleToggleStar}
+                onToggleReadLater={handleToggleReadLater}
+                onOpenOriginal={handleOpenOriginal}
+                emptyMessage={emptyMessage}
+                emptyAction={emptyAction}
+                setArticleRef={setArticleRef}
+              />
+            )}
+          </div>
         </div>
       </ResizablePanel>
 
       <ResizableHandle withHandle />
 
-      <ResizablePanel id="article-reader-panel-v2" defaultSize={50} minSize={30}>
-        {selectedArticle && !isFullscreen ? (
-          <ArticleReader
-            article={selectedArticle}
-            onToggleStar={handleToggleStar}
-            onToggleReadLater={handleToggleReadLater}
-            onOpenOriginal={handleOpenOriginal}
-            onExtractContent={handleExtractContent}
-            isExtracting={isExtracting}
-          />
-        ) : (
-          <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
-            <InboxIcon className="size-12 mb-4 opacity-50" />
-            <p>Select an article to read</p>
-          </div>
-        )}
+      <ResizablePanel id="article-reader-panel-v2" defaultSize={60} minSize={15}>
+        <div className="h-full overflow-hidden">
+          {selectedArticle && !isFullscreen ? (
+            <ArticleReader
+              article={selectedArticle}
+              onToggleStar={handleToggleStar}
+              onToggleReadLater={handleToggleReadLater}
+              onExtractContent={handleExtractContent}
+              isExtracting={isExtracting}
+            />
+          ) : (
+            <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
+              <InboxIcon className="size-12 mb-4 opacity-50" />
+              <p>Select an article to read</p>
+            </div>
+          )}
+        </div>
       </ResizablePanel>
 
       <ArticleModal
@@ -295,7 +298,6 @@ export function FeedLayout({
         }}
         onToggleStar={() => handleToggleStar()}
         onToggleReadLater={() => handleToggleReadLater()}
-        onOpenOriginal={() => handleOpenOriginal()}
         onExtractContent={() => handleExtractContent()}
         isExtracting={isExtracting}
       />

@@ -26,6 +26,8 @@ import {
 import { FeedContextMenu } from "@/components/feed-context-menu"
 import { FolderContextMenu } from "@/components/folder-context-menu"
 import { FolderDialog } from "@/components/folder-dialog"
+import { useSidebarDrag } from "@/components/sidebar-drag-context"
+import { cn } from "@/lib/utils"
 import type { FolderWithFeeds } from "@/lib/db/queries/feeds"
 
 interface SidebarFoldersProps {
@@ -37,6 +39,7 @@ export function SidebarFolders({ folders }: SidebarFoldersProps) {
   const router = useRouter()
   const [folderDialogOpen, setFolderDialogOpen] = React.useState(false)
   const [editingFolder, setEditingFolder] = React.useState<{ id: number; name: string } | null>(null)
+  const { dragState, setDropTarget, handleDrop } = useSidebarDrag()
 
   const handleRefresh = () => {
     router.refresh()
@@ -57,6 +60,21 @@ export function SidebarFolders({ folders }: SidebarFoldersProps) {
     setEditingFolder(null)
   }
 
+  const handleDragOver = (e: React.DragEvent, folderId: number) => {
+    e.preventDefault()
+    e.dataTransfer.dropEffect = "move"
+    setDropTarget(folderId)
+  }
+
+  const handleDragLeave = () => {
+    setDropTarget(null)
+  }
+
+  const onDrop = (e: React.DragEvent, folderId: number) => {
+    e.preventDefault()
+    handleDrop(folderId)
+  }
+
   return (
     <>
       <SidebarGroup>
@@ -73,28 +91,39 @@ export function SidebarFolders({ folders }: SidebarFoldersProps) {
             </div>
           ) : (
             <SidebarMenu>
-              {folders.map(({ folder, feeds, unreadCount }) => (
-                <Collapsible key={folder.id} asChild defaultOpen className="group/collapsible">
-                  <SidebarMenuItem>
-                    <FolderContextMenu
-                      folder={folder}
-                      feedCount={feeds.length}
-                      onEdit={handleEditFolder}
-                    >
-                      <CollapsibleTrigger asChild>
-                        <SidebarMenuButton
-                          isActive={pathname === `/folder/${folder.id}`}
-                          tooltip={folder.name}
-                        >
-                          <FolderIcon className="h-4 w-4" />
-                          <span>{folder.name}</span>
-                          {unreadCount > 0 && (
-                            <SidebarMenuBadge>{unreadCount}</SidebarMenuBadge>
-                          )}
-                          <ChevronRightIcon className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                        </SidebarMenuButton>
-                      </CollapsibleTrigger>
-                    </FolderContextMenu>
+              {folders.map(({ folder, feeds, unreadCount }) => {
+                const isDropTarget = dragState.dropTargetFolderId === folder.id
+                const isDragging = dragState.draggingFeed !== null
+
+                return (
+                  <Collapsible key={folder.id} asChild defaultOpen className="group/collapsible">
+                    <SidebarMenuItem>
+                      <FolderContextMenu
+                        folder={folder}
+                        feedCount={feeds.length}
+                        onEdit={handleEditFolder}
+                      >
+                        <CollapsibleTrigger asChild>
+                          <SidebarMenuButton
+                            isActive={pathname === `/folder/${folder.id}`}
+                            tooltip={folder.name}
+                            onDragOver={(e) => handleDragOver(e, folder.id)}
+                            onDragLeave={handleDragLeave}
+                            onDrop={(e) => onDrop(e, folder.id)}
+                            className={cn(
+                              isDragging && "transition-colors",
+                              isDropTarget && "bg-primary/20 ring-2 ring-primary"
+                            )}
+                          >
+                            <FolderIcon className="h-4 w-4" />
+                            <span>{folder.name}</span>
+                            {unreadCount > 0 && (
+                              <SidebarMenuBadge>{unreadCount}</SidebarMenuBadge>
+                            )}
+                            <ChevronRightIcon className="ml-auto h-4 w-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                          </SidebarMenuButton>
+                        </CollapsibleTrigger>
+                      </FolderContextMenu>
                     <CollapsibleContent>
                       <SidebarMenuSub>
                         {feeds.map((feed) => (
@@ -130,9 +159,10 @@ export function SidebarFolders({ folders }: SidebarFoldersProps) {
                         ))}
                       </SidebarMenuSub>
                     </CollapsibleContent>
-                  </SidebarMenuItem>
-                </Collapsible>
-              ))}
+                    </SidebarMenuItem>
+                  </Collapsible>
+                )
+              })}
             </SidebarMenu>
           )}
         </SidebarGroupContent>

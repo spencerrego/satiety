@@ -28,6 +28,7 @@ export const feeds = pgTable(
     siteUrl: text("site_url"),
     description: text("description"),
     faviconUrl: text("favicon_url"),
+    feedType: varchar("feed_type", { length: 32 }).notNull().default("rss"),
     folderId: integer("folder_id").references(() => folders.id, {
       onDelete: "set null",
     }),
@@ -57,6 +58,7 @@ export const articles = pgTable(
     isRead: boolean("is_read").notNull().default(false),
     isStarred: boolean("is_starred").notNull().default(false),
     isReadLater: boolean("is_read_later").notNull().default(false),
+    isShort: boolean("is_short").notNull().default(false),
     readAt: timestamp("read_at"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at").notNull().defaultNow(),
@@ -68,6 +70,7 @@ export const articles = pgTable(
     index("articles_is_starred_idx").on(table.isStarred),
     index("articles_is_read_later_idx").on(table.isReadLater),
     index("articles_published_at_idx").on(table.publishedAt),
+    index("articles_is_short_idx").on(table.isShort),
   ]
 )
 
@@ -76,6 +79,7 @@ export const userPrefs = pgTable("user_prefs", {
   theme: varchar("theme", { length: 32 }).notNull().default("dark"),
   defaultView: varchar("default_view", { length: 32 }).notNull().default("inbox"),
   readingView: varchar("reading_view", { length: 32 }).notNull().default("panel"),
+  hideShorts: boolean("hide_shorts").notNull().default(true),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 })

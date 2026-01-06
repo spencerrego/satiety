@@ -28,10 +28,11 @@ export async function GET() {
 export async function PATCH(request: Request) {
   try {
     const body = await request.json()
-    const { theme, defaultView, readingView } = body as {
+    const { theme, defaultView, readingView, hideShorts } = body as {
       theme?: string
       defaultView?: string
       readingView?: string
+      hideShorts?: boolean
     }
 
     let [prefs] = await db.select().from(userPrefs).limit(1)
@@ -48,6 +49,7 @@ export async function PATCH(request: Request) {
       theme?: string
       defaultView?: string
       readingView?: string
+      hideShorts?: boolean
       updatedAt: Date
     } = {
       updatedAt: new Date(),
@@ -61,6 +63,9 @@ export async function PATCH(request: Request) {
     }
     if (readingView !== undefined) {
       updateData.readingView = readingView
+    }
+    if (hideShorts !== undefined) {
+      updateData.hideShorts = hideShorts
     }
 
     const [updatedPrefs] = await db

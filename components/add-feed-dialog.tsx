@@ -169,7 +169,7 @@ export function AddFeedDialog({ trigger, folders = [], onFeedAdded, open: contro
           )}
         </DialogTrigger>
       )}
-      <DialogContent>
+      <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Add Feed</DialogTitle>
           <DialogDescription>
@@ -231,7 +231,7 @@ export function AddFeedDialog({ trigger, folders = [], onFeedAdded, open: contro
                 )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-medium truncate">{discoveryState.feed.title}</span>
+                    <span className="font-medium">{discoveryState.feed.title}</span>
                     <CheckCircleIcon className="size-4 text-green-500 shrink-0" />
                   </div>
                   {discoveryState.feed.description && (

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useRouter } from "next/navigation"
 import { SearchIcon } from "lucide-react"
 
 import {
@@ -13,6 +14,7 @@ import { SidebarSmartViews } from "@/components/sidebar-smart-views"
 import { SidebarFolders } from "@/components/sidebar-folders"
 import { SidebarFeeds } from "@/components/sidebar-feeds"
 import { SidebarFooterComponent } from "@/components/sidebar-footer"
+import { SidebarDragProvider } from "@/components/sidebar-drag-context"
 import type { FolderWithFeeds, FeedWithCount } from "@/lib/db/queries/feeds"
 
 interface AppSidebarProps {
@@ -30,6 +32,12 @@ export function AppSidebar({
   starredCount,
   readLaterCount,
 }: AppSidebarProps) {
+  const router = useRouter()
+
+  const handleFeedMoved = React.useCallback(() => {
+    router.refresh()
+  }, [router])
+
   return (
     <Sidebar>
       <SidebarHeader className="border-b border-border">
@@ -44,15 +52,17 @@ export function AppSidebar({
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
-        <SidebarSmartViews
-          unreadCount={unreadCount}
-          starredCount={starredCount}
-          readLaterCount={readLaterCount}
-        />
-        <SidebarFolders folders={folders} />
-        <SidebarFeeds feeds={uncategorizedFeeds} />
-      </SidebarContent>
+      <SidebarDragProvider onFeedMoved={handleFeedMoved}>
+        <SidebarContent>
+          <SidebarSmartViews
+            unreadCount={unreadCount}
+            starredCount={starredCount}
+            readLaterCount={readLaterCount}
+          />
+          <SidebarFolders folders={folders} />
+          <SidebarFeeds feeds={uncategorizedFeeds} />
+        </SidebarContent>
+      </SidebarDragProvider>
 
       <SidebarFooterComponent />
     </Sidebar>

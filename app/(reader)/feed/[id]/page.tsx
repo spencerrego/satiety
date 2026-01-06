@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getArticles } from "@/lib/db/queries/articles"
 import { getFeedById } from "@/lib/db/queries/feeds"
+import { getUserPrefs } from "@/lib/db/queries/user-prefs"
 import { FeedPageClient } from "@/components/feed-page-client"
 
 type Params = Promise<{ id: string }>
@@ -35,7 +36,8 @@ export default async function FeedPage({ params }: { params: Params }) {
     notFound()
   }
 
-  const articles = await getArticles({ feedId })
+  const prefs = await getUserPrefs()
+  const articles = await getArticles({ feedId, hideShorts: prefs.hideShorts })
 
   return (
     <FeedPageClient

@@ -8,6 +8,7 @@ export interface ArticleFilters {
   isRead?: boolean
   isStarred?: boolean
   isReadLater?: boolean
+  hideShorts?: boolean
   search?: string
   limit?: number
   offset?: number
@@ -27,11 +28,13 @@ export interface ArticleWithFeed {
   isRead: boolean
   isStarred: boolean
   isReadLater: boolean
+  isShort: boolean
   readAt: Date | null
   createdAt: Date
   updatedAt: Date
   feedTitle: string
   feedFaviconUrl: string | null
+  feedType: string
 }
 
 export async function getArticles(filters: ArticleFilters = {}): Promise<ArticleWithFeed[]> {
@@ -41,6 +44,7 @@ export async function getArticles(filters: ArticleFilters = {}): Promise<Article
     isRead,
     isStarred,
     isReadLater,
+    hideShorts,
     search,
     limit = 50,
     offset = 0,
@@ -88,6 +92,10 @@ export async function getArticles(filters: ArticleFilters = {}): Promise<Article
     )
   }
 
+  if (hideShorts) {
+    conditions.push(eq(articles.isShort, false))
+  }
+
   const whereClause = conditions.length > 0 ? and(...conditions) : undefined
 
   const result = await db
@@ -105,11 +113,13 @@ export async function getArticles(filters: ArticleFilters = {}): Promise<Article
       isRead: articles.isRead,
       isStarred: articles.isStarred,
       isReadLater: articles.isReadLater,
+      isShort: articles.isShort,
       readAt: articles.readAt,
       createdAt: articles.createdAt,
       updatedAt: articles.updatedAt,
       feedTitle: feeds.title,
       feedFaviconUrl: feeds.faviconUrl,
+      feedType: feeds.feedType,
     })
     .from(articles)
     .innerJoin(feeds, eq(articles.feedId, feeds.id))
@@ -137,11 +147,13 @@ export async function getArticleById(id: number): Promise<ArticleWithFeed | null
       isRead: articles.isRead,
       isStarred: articles.isStarred,
       isReadLater: articles.isReadLater,
+      isShort: articles.isShort,
       readAt: articles.readAt,
       createdAt: articles.createdAt,
       updatedAt: articles.updatedAt,
       feedTitle: feeds.title,
       feedFaviconUrl: feeds.faviconUrl,
+      feedType: feeds.feedType,
     })
     .from(articles)
     .innerJoin(feeds, eq(articles.feedId, feeds.id))

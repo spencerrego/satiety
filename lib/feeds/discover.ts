@@ -1,4 +1,22 @@
 import { fetchAndParseFeed, type FeedFormat } from "./fetcher"
+import {
+  isYouTubeUrl,
+  isYouTubeFeedUrl,
+  resolveYouTubeChannelId,
+  getYouTubeFeedUrl,
+  fetchChannelAvatar,
+  getYouTubeFallbackFavicon,
+} from "./youtube"
+import {
+  isTwitchUrl,
+  isTwitchRssFeedUrl,
+  extractTwitchChannelName,
+  getTwitchFeedUrl,
+  getTwitchFallbackFavicon,
+  fetchTwitchChannelInfo,
+} from "./twitch"
+
+export type FeedType = "rss" | "youtube" | "twitch"
 
 export interface DiscoveredFeed {
   url: string
@@ -7,9 +25,10 @@ export interface DiscoveredFeed {
   description?: string
   siteUrl?: string
   faviconUrl?: string
+  feedType: FeedType
 }
 
-export async function discoverFeedFromUrl(url: string): Promise<DiscoveredFeed> {
+export async function discoverFeedFromUrl(url: string, feedType: FeedType = "rss"): Promise<DiscoveredFeed> {
   const parsed = await fetchAndParseFeed(url)
 
   const faviconUrl = await extractFaviconUrl(parsed.siteUrl ?? url)
@@ -21,6 +40,7 @@ export async function discoverFeedFromUrl(url: string): Promise<DiscoveredFeed> 
     description: parsed.description,
     siteUrl: parsed.siteUrl,
     faviconUrl,
+    feedType,
   }
 }
 
@@ -207,7 +227,79 @@ function resolveUrl(href: string, baseUrl: string, protocol: string): string {
   }
 }
 
+async function discoverYouTubeFeed(url: string): Promise<DiscoveredFeed> {
+  if (isYouTubeFeedUrl(url)) {
+    const discovered = await discoverFeedFromUrl(url, "youtube")
+    const avatar = await fetchChannelAvatar(discovered.siteUrl ?? url)
+    return {
+      ...discovered,
+      faviconUrl: avatar ?? getYouTubeFallbackFavicon(),
+    }
+  }
+
+  const channelId = await resolveYouTubeChannelId(url)
+  if (!channelId) {
+    throw new Error("Could not find YouTube channel ID from URL")
+  }
+
+  const feedUrl = getYouTubeFeedUrl(channelId)
+  const discovered = await discoverFeedFromUrl(feedUrl, "youtube")
+
+  const avatar = await fetchChannelAvatar(url)
+
+  return {
+    ...discovered,
+    faviconUrl: avatar ?? getYouTubeFallbackFavicon(),
+  }
+}
+
+async function discoverTwitchFeed(url: string): Promise<DiscoveredFeed> {
+  if (isTwitchRssFeedUrl(url)) {
+    const channelName = extractTwitchChannelName(url)
+    const discovered = await discoverFeedFromUrl(url, "twitch")
+    
+    if (channelName) {
+      const channelInfo = await fetchTwitchChannelInfo(channelName)
+      return {
+        ...discovered,
+        title: `${channelInfo.title}'s VODs`,
+        siteUrl: `https://www.twitch.tv/${channelName}`,
+        faviconUrl: channelInfo.avatarUrl ?? getTwitchFallbackFavicon(),
+      }
+    }
+    
+    return {
+      ...discovered,
+      faviconUrl: getTwitchFallbackFavicon(),
+    }
+  }
+
+  const channelName = extractTwitchChannelName(url)
+  if (!channelName) {
+    throw new Error("Could not find Twitch channel name from URL")
+  }
+
+  const feedUrl = getTwitchFeedUrl(channelName)
+  const discovered = await discoverFeedFromUrl(feedUrl, "twitch")
+  const channelInfo = await fetchTwitchChannelInfo(channelName)
+
+  return {
+    ...discovered,
+    title: `${channelInfo.title}'s VODs`,
+    siteUrl: `https://www.twitch.tv/${channelName}`,
+    faviconUrl: channelInfo.avatarUrl ?? getTwitchFallbackFavicon(),
+  }
+}
+
 export async function discoverFeed(url: string): Promise<DiscoveredFeed> {
+  if (isYouTubeUrl(url)) {
+    return await discoverYouTubeFeed(url)
+  }
+
+  if (isTwitchUrl(url) || isTwitchRssFeedUrl(url)) {
+    return await discoverTwitchFeed(url)
+  }
+
   if (isFeedUrl(url)) {
     try {
       return await discoverFeedFromUrl(url)

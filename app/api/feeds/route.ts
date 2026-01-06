@@ -97,6 +97,7 @@ export async function POST(request: Request) {
         siteUrl: discovered.siteUrl,
         description: discovered.description,
         faviconUrl: discovered.faviconUrl,
+        feedType: discovered.feedType,
         folderId: folderId ?? null,
       })
       .returning()
@@ -116,6 +117,7 @@ export async function POST(request: Request) {
             content: item.content,
             imageUrl: item.imageUrl,
             publishedAt: item.publishedAt,
+            isShort: item.isShort ?? false,
           }))
         )
       }

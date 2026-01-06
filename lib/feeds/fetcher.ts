@@ -11,6 +11,7 @@ export interface FeedItem {
   content?: string
   imageUrl?: string
   publishedAt?: Date
+  isShort?: boolean
 }
 
 export interface ParsedFeed {
@@ -64,14 +65,17 @@ export function parseFeedContent(content: string): ParsedFeed {
     }
   } else if (format === "atom" && "entries" in feed && feed.entries) {
     for (const entry of feed.entries) {
+      const entryUrl = entry.links?.[0]?.href ?? ""
+      const isShort = entryUrl.includes("/shorts/")
       items.push({
-        guid: entry.id ?? entry.links?.[0]?.href ?? crypto.randomUUID(),
+        guid: entry.id ?? entryUrl ?? crypto.randomUUID(),
         title: entry.title ?? "Untitled",
-        url: entry.links?.[0]?.href ?? "",
+        url: entryUrl,
         author: entry.authors?.[0]?.name,
         summary: entry.summary,
         content: typeof entry.content === "string" ? entry.content : (entry.content as { value?: string } | undefined)?.value,
         publishedAt: entry.published ? new Date(entry.published) : undefined,
+        isShort,
       })
     }
   } else if (format === "json" && "items" in feed && feed.items) {

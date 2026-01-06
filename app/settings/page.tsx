@@ -16,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { Switch } from "@/components/ui/switch"
 import { ImportOpmlDialog } from "@/components/import-opml-dialog"
 import { ManageFeedsDialog } from "@/components/manage-feeds-dialog"
 
@@ -24,6 +25,7 @@ interface UserPrefs {
   theme: string
   defaultView: string
   readingView: string
+  hideShorts: boolean
   createdAt: string
   updatedAt: string
 }
@@ -52,12 +54,12 @@ export default function SettingsPage() {
     loadPrefs()
   }, [])
 
-  const updatePref = React.useCallback(async (key: string, value: string) => {
+  const updatePref = React.useCallback(async (key: string, value: string | boolean) => {
     if (!prefs) return
 
     setIsSaving(true)
     const previousValue = prefs[key as keyof UserPrefs]
-    setPrefs({ ...prefs, [key]: value })
+    setPrefs({ ...prefs, [key]: value } as UserPrefs)
 
     try {
       const response = await fetch("/api/user-prefs", {
@@ -68,7 +70,7 @@ export default function SettingsPage() {
 
       if (response.ok) {
         toast.success("Preference saved")
-        if (key === "theme") {
+        if (key === "theme" && typeof value === "string") {
           document.documentElement.classList.remove("light", "dark")
           if (value === "system") {
             const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
@@ -201,6 +203,20 @@ export default function SettingsPage() {
                   <SelectItem value="modal">Full Screen</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label>Hide YouTube Shorts</Label>
+                <p className="text-sm text-muted-foreground">
+                  Filter out short-form videos from YouTube feeds
+                </p>
+              </div>
+              <Switch
+                checked={prefs?.hideShorts ?? true}
+                onCheckedChange={(checked) => updatePref("hideShorts", checked)}
+                disabled={isSaving}
+              />
             </div>
           </CardContent>
         </Card>

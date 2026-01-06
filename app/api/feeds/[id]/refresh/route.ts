@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { db } from "@/lib/db"
 import { feeds, articles } from "@/lib/db/schema"
-import { eq, inArray } from "drizzle-orm"
+import { eq } from "drizzle-orm"
 import { fetchAndParseFeed } from "@/lib/feeds/fetcher"
 
 type Params = Promise<{ id: string }>
@@ -44,7 +44,7 @@ export async function POST(request: Request, { params }: { params: Params }) {
     let insertedCount = 0
 
     if (newItems.length > 0) {
-      const result = await db.insert(articles).values(
+      await db.insert(articles).values(
         newItems.map((item) => ({
           feedId,
           guid: item.guid,
@@ -55,6 +55,7 @@ export async function POST(request: Request, { params }: { params: Params }) {
           content: item.content,
           imageUrl: item.imageUrl,
           publishedAt: item.publishedAt,
+          isShort: item.isShort ?? false,
         }))
       )
       insertedCount = newItems.length

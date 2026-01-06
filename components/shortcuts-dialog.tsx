@@ -43,6 +43,7 @@ const SHORTCUTS = [
     category: "Feed Actions",
     shortcuts: [
       { keys: ["r"], description: "Refresh current feed" },
+      { keys: ["⌘", "Shift", "R"], description: "Refresh all feeds" },
       { keys: ["Shift", "A"], description: "Mark all as read" },
       { keys: ["n"], description: "Add new feed" },
     ],

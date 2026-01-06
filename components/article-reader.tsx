@@ -10,13 +10,16 @@ import {
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { ArticleContent } from "@/components/article-content"
+import { YouTubeEmbed } from "@/components/youtube-embed"
+import { TwitchEmbed } from "@/components/twitch-embed"
+import { extractVideoId } from "@/lib/feeds/youtube"
+import { extractTwitchVideoId } from "@/lib/feeds/twitch"
 import type { ArticleWithFeed } from "@/lib/db/queries/articles"
 
 interface ArticleReaderProps {
   article: ArticleWithFeed
   onToggleStar?: () => void
   onToggleReadLater?: () => void
-  onOpenOriginal?: () => void
   onExtractContent?: () => void
   isExtracting?: boolean
 }
@@ -37,10 +40,14 @@ export function ArticleReader({
   article,
   onToggleStar,
   onToggleReadLater,
-  onOpenOriginal,
   onExtractContent,
   isExtracting = false,
 }: ArticleReaderProps) {
+  const isYouTube = article.feedType === "youtube"
+  const isTwitch = article.feedType === "twitch"
+  const youtubeVideoId = isYouTube ? extractVideoId(article.url) : null
+  const twitchVideoId = isTwitch ? extractTwitchVideoId(article.url) : null
+
   return (
     <ScrollArea className="h-full">
       <article className="max-w-2xl mx-auto px-6 py-8">
@@ -77,9 +84,10 @@ export function ArticleReader({
             <div className="flex items-center gap-1">
               {onToggleStar && (
                 <Button
+                  type="button"
                   variant="ghost"
                   size="icon-sm"
-                  onClick={onToggleStar}
+                  onClick={() => onToggleStar()}
                   title={article.isStarred ? "Unstar" : "Star"}
                 >
                   <StarIcon
@@ -90,9 +98,10 @@ export function ArticleReader({
 
               {onToggleReadLater && (
                 <Button
+                  type="button"
                   variant="ghost"
                   size="icon-sm"
-                  onClick={onToggleReadLater}
+                  onClick={() => onToggleReadLater()}
                   title={article.isReadLater ? "Remove from Read Later" : "Save to Read Later"}
                 >
                   <BookmarkIcon
@@ -103,9 +112,10 @@ export function ArticleReader({
 
               {onExtractContent && (
                 <Button
+                  type="button"
                   variant="ghost"
                   size="icon-sm"
-                  onClick={onExtractContent}
+                  onClick={() => onExtractContent()}
                   disabled={isExtracting}
                   title="Extract full content"
                 >
@@ -113,11 +123,12 @@ export function ArticleReader({
                 </Button>
               )}
 
-              {onOpenOriginal && (
+              {article.url && (
                 <Button
+                  type="button"
                   variant="ghost"
                   size="icon-sm"
-                  onClick={onOpenOriginal}
+                  onClick={() => window.open(article.url!, "_blank", "noopener,noreferrer")}
                   title="Open original"
                 >
                   <ExternalLinkIcon />
@@ -126,6 +137,14 @@ export function ArticleReader({
             </div>
           </div>
         </header>
+
+        {youtubeVideoId && (
+          <YouTubeEmbed videoId={youtubeVideoId} title={article.title} className="mb-6" />
+        )}
+
+        {twitchVideoId && (
+          <TwitchEmbed videoId={twitchVideoId} title={article.title} className="mb-6" />
+        )}
 
         <ArticleContent html={article.content ?? article.summary ?? ""} />
       </article>

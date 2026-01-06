@@ -5,9 +5,10 @@ import * as React from "react"
 interface UseGlobalShortcutsOptions {
   onAddFeed?: () => void
   onShowHelp?: () => void
+  onRefreshAllFeeds?: () => void
 }
 
-export function useGlobalShortcuts({ onAddFeed, onShowHelp }: UseGlobalShortcutsOptions = {}) {
+export function useGlobalShortcuts({ onAddFeed, onShowHelp, onRefreshAllFeeds }: UseGlobalShortcutsOptions = {}) {
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
@@ -17,6 +18,13 @@ export function useGlobalShortcuts({ onAddFeed, onShowHelp }: UseGlobalShortcuts
         target.isContentEditable
 
       if (isInputFocused) return
+
+      // Cmd+Shift+R (Mac) or Ctrl+Shift+R (Windows/Linux) to refresh all feeds
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key === "r") {
+        e.preventDefault()
+        onRefreshAllFeeds?.()
+        return
+      }
 
       switch (e.key) {
         case "n":
@@ -33,5 +41,5 @@ export function useGlobalShortcuts({ onAddFeed, onShowHelp }: UseGlobalShortcuts
 
     document.addEventListener("keydown", handleKeyDown)
     return () => document.removeEventListener("keydown", handleKeyDown)
-  }, [onAddFeed, onShowHelp])
+  }, [onAddFeed, onShowHelp, onRefreshAllFeeds])
 }

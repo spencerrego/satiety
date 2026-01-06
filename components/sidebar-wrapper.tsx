@@ -10,6 +10,8 @@ import { ShortcutsDialog } from "@/components/shortcuts-dialog"
 import { MobileHeader } from "@/components/mobile-header"
 import { useGoShortcuts } from "@/hooks/use-go-shortcuts"
 import { useGlobalShortcuts } from "@/hooks/use-global-shortcuts"
+import { useRouter } from "next/navigation"
+import { toast } from "sonner"
 import type { FolderWithFeeds, FeedWithCount } from "@/lib/db/queries/feeds"
 
 interface SidebarWrapperProps {
@@ -30,9 +32,11 @@ function SidebarContent({
   children,
 }: SidebarWrapperProps) {
   const pathname = usePathname()
+  const router = useRouter()
   const { setOpenMobile, isMobile } = useSidebar()
   const [addFeedOpen, setAddFeedOpen] = React.useState(false)
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
+  const [isRefreshing, setIsRefreshing] = React.useState(false)
 
   // Close mobile sidebar on navigation
   React.useEffect(() => {
@@ -41,10 +45,36 @@ function SidebarContent({
     }
   }, [pathname, isMobile, setOpenMobile])
 
+  const handleRefreshAllFeeds = React.useCallback(async () => {
+    if (isRefreshing) return
+    setIsRefreshing(true)
+    toast.loading("Refreshing all feeds...", { id: "refresh-all" })
+
+    try {
+      const response = await fetch("/api/feeds/refresh-all", { method: "POST" })
+      const data = await response.json()
+
+      if (response.ok) {
+        toast.success(
+          `Refreshed ${data.feedsRefreshed} feeds, ${data.totalNewArticles} new articles`,
+          { id: "refresh-all" }
+        )
+        router.refresh()
+      } else {
+        toast.error(data.error || "Failed to refresh feeds", { id: "refresh-all" })
+      }
+    } catch {
+      toast.error("Failed to refresh feeds", { id: "refresh-all" })
+    } finally {
+      setIsRefreshing(false)
+    }
+  }, [isRefreshing, router])
+
   useGoShortcuts()
   useGlobalShortcuts({
     onAddFeed: () => setAddFeedOpen(true),
     onShowHelp: () => setShortcutsOpen(true),
+    onRefreshAllFeeds: handleRefreshAllFeeds,
   })
 
   const allFeeds = React.useMemo(() => {
@@ -70,7 +100,9 @@ function SidebarContent({
       />
       <SidebarInset>
         <MobileHeader />
-        {children}
+        <div className="flex-1 min-h-0">
+          {children}
+        </div>
       </SidebarInset>
       <CommandPalette feeds={allFeeds} />
       <AddFeedDialog

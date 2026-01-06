@@ -17,7 +17,6 @@ interface ArticleModalProps {
   onOpenChange: (open: boolean) => void
   onToggleStar?: () => void
   onToggleReadLater?: () => void
-  onOpenOriginal?: () => void
   onExtractContent?: () => void
   isExtracting?: boolean
 }
@@ -28,7 +27,6 @@ export function ArticleModal({
   onOpenChange,
   onToggleStar,
   onToggleReadLater,
-  onOpenOriginal,
   onExtractContent,
   isExtracting,
 }: ArticleModalProps) {
@@ -56,7 +54,6 @@ export function ArticleModal({
             article={article}
             onToggleStar={onToggleStar}
             onToggleReadLater={onToggleReadLater}
-            onOpenOriginal={onOpenOriginal}
             onExtractContent={onExtractContent}
             isExtracting={isExtracting}
           />
