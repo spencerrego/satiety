@@ -137,6 +137,33 @@ export function FeedLayout({
     }
   }, [selectedArticle])
 
+  const handleToggleReadLater = React.useCallback(async (article?: ArticleWithFeed) => {
+    const targetArticle = article || selectedArticle
+    if (!targetArticle) return
+
+    const newReadLater = !targetArticle.isReadLater
+    const updateSelectedIfMatches = (isReadLater: boolean) => {
+      if (targetArticle.id === selectedArticle?.id) {
+        setSelectedArticle((prev) => prev ? { ...prev, isReadLater } : null)
+      }
+    }
+
+    updateSelectedIfMatches(newReadLater)
+
+    try {
+      await fetch(`/api/articles/${targetArticle.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isReadLater: newReadLater }),
+      })
+      toast.success(newReadLater ? "Saved to Read Later" : "Removed from Read Later")
+    } catch (error) {
+      console.error("Failed to toggle read later:", error)
+      updateSelectedIfMatches(!newReadLater)
+      toast.error("Failed to update article")
+    }
+  }, [selectedArticle])
+
   useKeyboardNavigation({
     items: articles,
     selectedIndex,
@@ -145,25 +172,9 @@ export function FeedLayout({
     onClose: handleClose,
     onToggleStar: handleToggleStar,
     onToggleRead: handleToggleRead,
+    onToggleReadLater: handleToggleReadLater,
     enabled: !isLoading && articles.length > 0,
   })
-
-  const handleToggleReadLater = React.useCallback(async () => {
-    if (!selectedArticle) return
-
-    try {
-      await fetch(`/api/articles/${selectedArticle.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ isReadLater: !selectedArticle.isReadLater }),
-      })
-      setSelectedArticle((prev) =>
-        prev ? { ...prev, isReadLater: !prev.isReadLater } : null
-      )
-    } catch (error) {
-      console.error("Failed to toggle read later:", error)
-    }
-  }, [selectedArticle])
 
   const handleOpenOriginal = React.useCallback(() => {
     if (selectedArticle?.url) {
