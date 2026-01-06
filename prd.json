@@ -1,0 +1,1268 @@
+{
+  "project": {
+    "name": "Satiety",
+    "description": "A Linear-inspired RSS/Atom feed aggregator with full keyboard navigation, command palette, and clean reading experience",
+    "stack": {
+      "framework": "Next.js 16 (App Router)",
+      "database": "PostgreSQL (Neon serverless)",
+      "orm": "Drizzle ORM",
+      "ui": "shadcn/ui (radix-maia style)",
+      "feedParsing": "feedsmith",
+      "articleExtraction": "@extractus/article-extractor"
+    },
+    "designPrinciples": [
+      "Dark theme by default",
+      "Dense, information-rich lists (Linear-style)",
+      "Keyboard-first navigation",
+      "Minimal chrome, content-focused",
+      "Subtle animations and transitions"
+    ]
+  },
+  "features": [
+    {
+      "id": "F001",
+      "category": "foundation",
+      "phase": 0,
+      "description": "Environment variables configured for Neon database connection",
+      "steps": [
+        "Create .env.local file",
+        "Add DATABASE_URL with Neon connection string",
+        "Verify .env.local is in .gitignore"
+      ],
+      "passes": true
+    },
+    {
+      "id": "F002",
+      "category": "foundation",
+      "phase": 1,
+      "description": "Drizzle ORM installed and configured with Neon serverless driver",
+      "steps": [
+        "Install drizzle-orm and @neondatabase/serverless",
+        "Install drizzle-kit as dev dependency",
+        "Create lib/db/index.ts with Drizzle client",
+        "Create drizzle.config.ts"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F003",
+      "category": "foundation",
+      "phase": 1,
+      "description": "Database schema defined with folders, feeds, articles, and userPrefs tables",
+      "steps": [
+        "Create lib/db/schema.ts",
+        "Define folders table with id, name, icon, color, position",
+        "Define feeds table with id, title, url, siteUrl, description, faviconUrl, folderId, lastFetchedAt, errorCount",
+        "Define articles table with id, feedId, guid, title, url, author, summary, content, imageUrl, publishedAt, isRead, isStarred, isReadLater",
+        "Define userPrefs table with theme, defaultView, readingView preferences",
+        "Add proper indexes for query performance"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F004",
+      "category": "foundation",
+      "phase": 1,
+      "description": "Database migrations run successfully against Neon",
+      "steps": [
+        "Run drizzle-kit push to sync schema",
+        "Verify all tables created in Neon dashboard",
+        "Verify indexes are created"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F005",
+      "category": "foundation",
+      "phase": 1,
+      "description": "Feed parsing library installed and working",
+      "steps": [
+        "Install feedsmith package",
+        "Create lib/feeds/fetcher.ts",
+        "Verify can parse RSS feed",
+        "Verify can parse Atom feed",
+        "Verify can parse JSON feed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F006",
+      "category": "foundation",
+      "phase": 1,
+      "description": "Article extraction library installed and working",
+      "steps": [
+        "Install @extractus/article-extractor",
+        "Create lib/feeds/extractor.ts",
+        "Verify can extract full article content from URL"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F007",
+      "category": "foundation",
+      "phase": 1,
+      "description": "Required shadcn/ui components installed",
+      "steps": [
+        "Install sidebar component",
+        "Install command component",
+        "Install dialog component",
+        "Install scroll-area component",
+        "Install tooltip component",
+        "Install collapsible component",
+        "Install skeleton component",
+        "Install popover component",
+        "Install resizable component",
+        "Install context-menu component",
+        "Install sheet component",
+        "Install sonner (toast) component"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F008",
+      "category": "foundation",
+      "phase": 1,
+      "description": "App defaults to dark theme",
+      "steps": [
+        "Update app/layout.tsx to add 'dark' class to html element",
+        "Verify dark theme colors are applied",
+        "Verify all UI components render correctly in dark mode"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F009",
+      "category": "layout",
+      "phase": 1,
+      "description": "Reader layout with sidebar and main content area",
+      "steps": [
+        "Create app/(reader)/layout.tsx with SidebarProvider",
+        "Add Sidebar component on the left",
+        "Add SidebarInset for main content area",
+        "Verify layout renders with proper spacing"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F010",
+      "category": "layout",
+      "phase": 1,
+      "description": "App sidebar displays with proper Linear-style structure",
+      "steps": [
+        "Create components/app-sidebar.tsx",
+        "Add command palette trigger at top",
+        "Add smart views section (Inbox, All, Starred, Read Later)",
+        "Add folders section placeholder",
+        "Add feeds section placeholder",
+        "Add footer with Add Feed and Settings buttons"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F011",
+      "category": "layout",
+      "phase": 1,
+      "description": "Root page redirects to /inbox",
+      "steps": [
+        "Update app/page.tsx to redirect to /inbox",
+        "Verify navigation works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F012",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "Feed discovery from direct feed URL",
+      "steps": [
+        "Create lib/feeds/discover.ts",
+        "Implement function to detect if URL is RSS/Atom/JSON feed",
+        "Parse feed metadata (title, description, site URL)",
+        "Extract favicon URL from site",
+        "Return structured feed info"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F013",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "Feed discovery from website URL via auto-detection",
+      "steps": [
+        "Fetch HTML page and parse for link rel='alternate' tags",
+        "Try common feed paths (/feed, /rss, /atom.xml, /feed.xml, /rss.xml)",
+        "Return discovered feed URL or error if none found"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F014",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "API endpoint to list all feeds",
+      "steps": [
+        "Create app/api/feeds/route.ts",
+        "Implement GET handler",
+        "Return feeds grouped by folder",
+        "Include unread count per feed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F015",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "API endpoint to create a new feed",
+      "steps": [
+        "Implement POST handler in app/api/feeds/route.ts",
+        "Accept URL in request body",
+        "Run feed discovery",
+        "Insert feed into database",
+        "Trigger initial article fetch",
+        "Return created feed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F016",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "API endpoint to get single feed details",
+      "steps": [
+        "Create app/api/feeds/[id]/route.ts",
+        "Implement GET handler",
+        "Return feed with metadata and unread count"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F017",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "API endpoint to update feed",
+      "steps": [
+        "Implement PATCH handler in app/api/feeds/[id]/route.ts",
+        "Allow updating title, folderId, position",
+        "Return updated feed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F018",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "API endpoint to delete feed",
+      "steps": [
+        "Implement DELETE handler in app/api/feeds/[id]/route.ts",
+        "Delete feed and cascade delete all articles",
+        "Return success response"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F019",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "API endpoint to refresh feed and fetch new articles",
+      "steps": [
+        "Create app/api/feeds/[id]/refresh/route.ts",
+        "Implement POST handler",
+        "Fetch feed URL",
+        "Parse with feedsmith",
+        "Insert new articles (skip existing by guid)",
+        "Update lastFetchedAt timestamp",
+        "Return count of new articles"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F020",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "API endpoint for folder CRUD operations",
+      "steps": [
+        "Create app/api/folders/route.ts",
+        "Implement GET to list folders",
+        "Implement POST to create folder",
+        "Create app/api/folders/[id]/route.ts",
+        "Implement PATCH to update folder",
+        "Implement DELETE to delete folder (set feeds folderId to null)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F021",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "Add Feed dialog with URL input and preview",
+      "steps": [
+        "Create components/add-feed-dialog.tsx",
+        "Add URL input field",
+        "Show loading state while discovering feed",
+        "Display feed preview (title, description, favicon)",
+        "Add folder selection dropdown",
+        "Add submit button to create feed",
+        "Show error state if feed discovery fails"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F022",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "Add Feed dialog opens from sidebar button",
+      "steps": [
+        "Add 'Add Feed' button to sidebar footer",
+        "Click opens Add Feed dialog",
+        "After successful add, dialog closes and sidebar updates"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F023",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "OPML import functionality",
+      "steps": [
+        "Create lib/feeds/opml.ts with parseOpml function",
+        "Create app/api/import/route.ts",
+        "Accept OPML file upload",
+        "Parse feeds and folders from OPML",
+        "Create folders and feeds in database",
+        "Return import summary"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F024",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "OPML import dialog in UI",
+      "steps": [
+        "Create components/import-opml-dialog.tsx",
+        "Add file upload dropzone",
+        "Show import progress",
+        "Display results (feeds imported, errors)",
+        "Accessible from Settings page"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F025",
+      "category": "feed-management",
+      "phase": 2,
+      "description": "Database seeded with default feeds for testing",
+      "steps": [
+        "Create lib/db/seed.ts",
+        "Add Hacker News, Ars Technica, The Verge, Daring Fireball, CSS-Tricks feeds",
+        "Run seed script",
+        "Verify feeds appear in sidebar"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F026",
+      "category": "articles",
+      "phase": 3,
+      "description": "Article query helper with filters and pagination",
+      "steps": [
+        "Create lib/db/queries/articles.ts",
+        "Implement getArticles function with filters",
+        "Support filtering by feedId, folderId, isRead, isStarred, isReadLater",
+        "Support search query",
+        "Support limit and offset pagination",
+        "Order by publishedAt descending"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F027",
+      "category": "articles",
+      "phase": 3,
+      "description": "Feed query helper with unread counts",
+      "steps": [
+        "Create lib/db/queries/feeds.ts",
+        "Implement getFeedsWithCounts function",
+        "Return feeds with unreadCount computed",
+        "Group by folder"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F028",
+      "category": "articles",
+      "phase": 3,
+      "description": "Article list component displays articles",
+      "steps": [
+        "Create components/article-list.tsx",
+        "Accept articles array as prop",
+        "Render scrollable list with ScrollArea",
+        "Handle empty state"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F029",
+      "category": "articles",
+      "phase": 3,
+      "description": "Article row displays Linear-style dense information",
+      "steps": [
+        "Create components/article-row.tsx",
+        "Show unread indicator (blue dot)",
+        "Show article title with truncation",
+        "Show relative time (2h ago, Yesterday, etc.)",
+        "Show star indicator if starred",
+        "Show feed name and preview text on second line",
+        "Highlight selected row"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F030",
+      "category": "articles",
+      "phase": 3,
+      "description": "Article list header with view title and actions",
+      "steps": [
+        "Create components/article-list-header.tsx",
+        "Show current view name (Inbox, All, feed name, etc.)",
+        "Add 'Mark all as read' button",
+        "Add refresh button for feed views"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F031",
+      "category": "articles",
+      "phase": 3,
+      "description": "Article list empty state",
+      "steps": [
+        "Create components/article-list-empty.tsx",
+        "Show appropriate message based on view (no unread, no starred, etc.)",
+        "Include helpful action (add feeds, etc.)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F032",
+      "category": "articles",
+      "phase": 3,
+      "description": "Article list skeleton loading state",
+      "steps": [
+        "Create components/article-list-skeleton.tsx",
+        "Show skeleton rows matching article-row layout",
+        "Animate with pulse"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F033",
+      "category": "articles",
+      "phase": 3,
+      "description": "Clicking article row selects it",
+      "steps": [
+        "Add onClick handler to article-row",
+        "Update selected article state",
+        "Apply selected styling to row"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F034",
+      "category": "reading",
+      "phase": 4,
+      "description": "Article reader component displays article content",
+      "steps": [
+        "Create components/article-reader.tsx",
+        "Accept article as prop",
+        "Display article header (title, feed, author, date)",
+        "Display article content with proper typography",
+        "Display action buttons"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F035",
+      "category": "reading",
+      "phase": 4,
+      "description": "Article content styled with readable typography",
+      "steps": [
+        "Create components/article-content.tsx",
+        "Render HTML content safely",
+        "Style headings, paragraphs, lists, code blocks",
+        "Style images to fit container",
+        "Style links with proper color",
+        "Ensure readable line length"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F036",
+      "category": "reading",
+      "phase": 4,
+      "description": "Resizable split view layout with article list and reader panel",
+      "steps": [
+        "Create components/feed-layout.tsx",
+        "Use ResizablePanelGroup for split view",
+        "Left panel: article list",
+        "Right panel: article reader",
+        "Persist panel sizes to localStorage",
+        "Show empty state when no article selected"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F037",
+      "category": "reading",
+      "phase": 4,
+      "description": "Article panel reader (side panel mode)",
+      "steps": [
+        "Create components/article-panel.tsx",
+        "Render article-reader inside right panel",
+        "Scroll to top when article changes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F038",
+      "category": "reading",
+      "phase": 4,
+      "description": "Article modal reader (full screen mode)",
+      "steps": [
+        "Create components/article-modal.tsx",
+        "Use Sheet component for full-screen modal",
+        "Include close button and back navigation",
+        "Render article-reader inside modal"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F039",
+      "category": "reading",
+      "phase": 4,
+      "description": "Toggle between panel and modal reading modes",
+      "steps": [
+        "Add reading mode state (panel/modal)",
+        "Add toggle button or keyboard shortcut (f)",
+        "Persist preference to userPrefs",
+        "Render appropriate reader based on mode"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F040",
+      "category": "reading",
+      "phase": 4,
+      "description": "API endpoint to get single article",
+      "steps": [
+        "Create app/api/articles/[id]/route.ts",
+        "Implement GET handler",
+        "Return article with full content"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F041",
+      "category": "reading",
+      "phase": 4,
+      "description": "API endpoint to update article (read, star, read-later)",
+      "steps": [
+        "Implement PATCH handler in app/api/articles/[id]/route.ts",
+        "Allow updating isRead, isStarred, isReadLater",
+        "Set readAt timestamp when marking as read",
+        "Return updated article"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F042",
+      "category": "reading",
+      "phase": 4,
+      "description": "Mark article as read when opened",
+      "steps": [
+        "When article is selected/opened, call PATCH to mark as read",
+        "Update UI to reflect read state",
+        "Update unread count in sidebar"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F043",
+      "category": "reading",
+      "phase": 4,
+      "description": "Star/unstar article functionality",
+      "steps": [
+        "Add star button to article actions",
+        "Click toggles isStarred via PATCH",
+        "Update UI to reflect starred state",
+        "Show toast notification"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F044",
+      "category": "reading",
+      "phase": 4,
+      "description": "Read Later toggle functionality",
+      "steps": [
+        "Add read later button to article actions",
+        "Click toggles isReadLater via PATCH",
+        "Update UI to reflect read later state",
+        "Show toast notification"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F045",
+      "category": "reading",
+      "phase": 4,
+      "description": "Open original article URL in new tab",
+      "steps": [
+        "Add 'Open Original' button to article actions",
+        "Click opens article.url in new tab",
+        "Works with keyboard shortcut (v)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F046",
+      "category": "reading",
+      "phase": 4,
+      "description": "Extract full content for truncated articles",
+      "steps": [
+        "Create app/api/articles/[id]/extract/route.ts",
+        "Implement POST handler",
+        "Use @extractus/article-extractor to fetch full content",
+        "Update article content in database",
+        "Return updated article"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F047",
+      "category": "reading",
+      "phase": 4,
+      "description": "Extract full content button in UI",
+      "steps": [
+        "Show 'Extract Full Content' button when article content is truncated",
+        "Click triggers extraction API",
+        "Show loading state during extraction",
+        "Update reader with full content",
+        "Works with keyboard shortcut (e)"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F048",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Inbox view shows unread articles from all feeds",
+      "steps": [
+        "Create app/(reader)/inbox/page.tsx",
+        "Fetch articles with isRead: false filter",
+        "Render feed-layout with articles",
+        "Show 'Inbox' in header"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F049",
+      "category": "navigation",
+      "phase": 5,
+      "description": "All Articles view shows all articles",
+      "steps": [
+        "Create app/(reader)/all/page.tsx",
+        "Fetch all articles without read filter",
+        "Render feed-layout with articles",
+        "Show 'All Articles' in header"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F050",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Starred view shows starred articles",
+      "steps": [
+        "Create app/(reader)/starred/page.tsx",
+        "Fetch articles with isStarred: true filter",
+        "Render feed-layout with articles",
+        "Show 'Starred' in header"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F051",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Read Later view shows read later articles",
+      "steps": [
+        "Create app/(reader)/read-later/page.tsx",
+        "Fetch articles with isReadLater: true filter",
+        "Render feed-layout with articles",
+        "Show 'Read Later' in header"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F052",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Folder view shows articles from folder's feeds",
+      "steps": [
+        "Create app/(reader)/folder/[id]/page.tsx",
+        "Fetch articles with folderId filter",
+        "Render feed-layout with articles",
+        "Show folder name in header"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F053",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Feed view shows articles from single feed",
+      "steps": [
+        "Create app/(reader)/feed/[id]/page.tsx",
+        "Fetch articles with feedId filter",
+        "Render feed-layout with articles",
+        "Show feed name in header",
+        "Add refresh button to header"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F054",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Sidebar displays smart views with unread counts",
+      "steps": [
+        "Create components/sidebar-smart-views.tsx",
+        "Show Inbox with total unread count",
+        "Show All Articles",
+        "Show Starred with starred count",
+        "Show Read Later with read later count",
+        "Highlight active view"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F055",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Sidebar displays folders with collapsible feeds",
+      "steps": [
+        "Create components/sidebar-folders.tsx",
+        "Fetch folders with feeds from database",
+        "Render collapsible sections for each folder",
+        "Show folder unread count (sum of feeds)",
+        "Show feeds inside folder with individual counts",
+        "Highlight active folder/feed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F056",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Sidebar displays uncategorized feeds",
+      "steps": [
+        "Create components/sidebar-feeds.tsx",
+        "Fetch feeds where folderId is null",
+        "Render feed list with unread counts",
+        "Highlight active feed"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F057",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Sidebar footer with Add Feed and Settings",
+      "steps": [
+        "Create components/sidebar-footer.tsx",
+        "Add 'Add Feed' button that opens dialog",
+        "Add 'Settings' link to /settings"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F058",
+      "category": "navigation",
+      "phase": 5,
+      "description": "Clicking sidebar item navigates to view",
+      "steps": [
+        "Smart view items link to their routes",
+        "Folder items link to /folder/[id]",
+        "Feed items link to /feed/[id]",
+        "Navigation updates URL and content"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F059",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Command palette opens with Cmd+K",
+      "steps": [
+        "Create components/command-palette.tsx",
+        "Listen for Cmd+K / Ctrl+K globally",
+        "Open CommandDialog when triggered",
+        "Focus search input when opened"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F060",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Command palette searches articles",
+      "steps": [
+        "Create app/api/search/route.ts",
+        "Implement full-text search across article titles and content",
+        "Return matching articles",
+        "Display article results in command palette",
+        "Selecting article navigates to it"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F061",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Command palette shows navigation commands",
+      "steps": [
+        "Add 'Go to Inbox' command with g i shortcut display",
+        "Add 'Go to All' command with g a shortcut display",
+        "Add 'Go to Starred' command with g s shortcut display",
+        "Add 'Go to Read Later' command with g l shortcut display",
+        "Selecting command navigates to view"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F062",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Command palette shows action commands",
+      "steps": [
+        "Add 'Add new feed' command",
+        "Add 'Refresh current feed' command",
+        "Add 'Mark all as read' command",
+        "Add 'Open keyboard shortcuts' command",
+        "Selecting command triggers action"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F063",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Command palette shows feeds for quick navigation",
+      "steps": [
+        "Add section showing all feeds",
+        "Filter feeds by search query",
+        "Selecting feed navigates to /feed/[id]"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F064",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "j/k and arrow keys navigate article list",
+      "steps": [
+        "Create hooks/use-keyboard-navigation.ts",
+        "Listen for j, k, ArrowDown, ArrowUp keys",
+        "Update selected article index",
+        "Scroll selected article into view"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F065",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Enter key opens selected article",
+      "steps": [
+        "Listen for Enter key in article list",
+        "Open article in reader panel/modal",
+        "Mark article as read"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F066",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Escape key closes reader",
+      "steps": [
+        "Listen for Escape key when reader is open",
+        "Close reader panel/modal",
+        "Return focus to article list"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F067",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "s key toggles star on current article",
+      "steps": [
+        "Listen for s key when article is selected",
+        "Toggle isStarred via API",
+        "Update UI immediately (optimistic)",
+        "Show toast notification"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F068",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "m key toggles read/unread on current article",
+      "steps": [
+        "Listen for m key when article is selected",
+        "Toggle isRead via API",
+        "Update UI immediately (optimistic)",
+        "Update unread counts"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F069",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "b key toggles read later on current article",
+      "steps": [
+        "Listen for b key when article is selected",
+        "Toggle isReadLater via API",
+        "Update UI immediately (optimistic)",
+        "Show toast notification"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F070",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "v key opens original URL",
+      "steps": [
+        "Listen for v key when article is selected",
+        "Open article URL in new tab"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F071",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "e key extracts full content",
+      "steps": [
+        "Listen for e key when article is selected",
+        "Trigger content extraction API",
+        "Update reader with full content"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F072",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "f key toggles fullscreen reader mode",
+      "steps": [
+        "Listen for f key when reader is open",
+        "Toggle between panel and modal mode"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F073",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "r key refreshes current feed",
+      "steps": [
+        "Listen for r key when in feed view",
+        "Trigger feed refresh API",
+        "Show loading state",
+        "Update article list with new articles"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F074",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "g+i navigates to Inbox",
+      "steps": [
+        "Create hooks/use-go-shortcuts.ts",
+        "Listen for g key followed by i",
+        "Navigate to /inbox"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F075",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "g+a navigates to All Articles",
+      "steps": [
+        "Listen for g key followed by a",
+        "Navigate to /all"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F076",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "g+s navigates to Starred",
+      "steps": [
+        "Listen for g key followed by s",
+        "Navigate to /starred"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F077",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "g+l navigates to Read Later",
+      "steps": [
+        "Listen for g key followed by l",
+        "Navigate to /read-later"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F078",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Shift+A marks all articles as read in current view",
+      "steps": [
+        "Listen for Shift+A key",
+        "Call API to mark all articles in current filter as read",
+        "Update UI to reflect all read",
+        "Show toast notification"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F079",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "n key opens Add Feed dialog",
+      "steps": [
+        "Listen for n key globally",
+        "Open Add Feed dialog"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F080",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "? key opens keyboard shortcuts help",
+      "steps": [
+        "Create components/shortcuts-dialog.tsx",
+        "List all keyboard shortcuts by category",
+        "Listen for ? key globally",
+        "Open shortcuts dialog"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F081",
+      "category": "keyboard",
+      "phase": 6,
+      "description": "Keyboard provider manages global keyboard state",
+      "steps": [
+        "Create components/keyboard-provider.tsx",
+        "Provide context for registering/unregistering shortcuts",
+        "Handle key sequence detection (g+i, g+a, etc.)",
+        "Prevent shortcuts when typing in input fields"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F082",
+      "category": "polish",
+      "phase": 7,
+      "description": "Optimistic updates for article actions",
+      "steps": [
+        "Update UI immediately when marking read/star/read-later",
+        "Revert on API error",
+        "Show error toast if API fails"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F083",
+      "category": "polish",
+      "phase": 7,
+      "description": "Toast notifications for user actions",
+      "steps": [
+        "Add Sonner toaster to layout",
+        "Show toast for: article starred, article saved to read later, feed added, feed refreshed, all marked as read",
+        "Show error toast for failures"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F084",
+      "category": "polish",
+      "phase": 7,
+      "description": "Context menu on article row",
+      "steps": [
+        "Create components/article-context-menu.tsx",
+        "Add to article-row component",
+        "Include: Mark as read/unread, Star/Unstar, Save to Read Later, Open Original"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F085",
+      "category": "polish",
+      "phase": 7,
+      "description": "Context menu on feed in sidebar",
+      "steps": [
+        "Create components/feed-context-menu.tsx",
+        "Add to sidebar feed items",
+        "Include: Refresh, Mark all as read, Edit, Unsubscribe"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F086",
+      "category": "polish",
+      "phase": 7,
+      "description": "Settings page with user preferences",
+      "steps": [
+        "Create app/settings/page.tsx",
+        "Add theme toggle (dark/light/system)",
+        "Add default view preference",
+        "Add default reading mode preference (panel/modal)",
+        "Add OPML import section",
+        "Save preferences to userPrefs table"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F087",
+      "category": "polish",
+      "phase": 7,
+      "description": "Error boundary for route errors",
+      "steps": [
+        "Create app/error.tsx",
+        "Show user-friendly error message",
+        "Add retry button",
+        "Log error for debugging"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F088",
+      "category": "polish",
+      "phase": 7,
+      "description": "Global error boundary",
+      "steps": [
+        "Create app/global-error.tsx",
+        "Handle root-level errors",
+        "Show recovery options"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F089",
+      "category": "polish",
+      "phase": 7,
+      "description": "Sidebar collapses on mobile",
+      "steps": [
+        "Add mobile breakpoint handling",
+        "Sidebar becomes sheet/drawer on mobile",
+        "Add hamburger menu button",
+        "Close sidebar on navigation"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F090",
+      "category": "polish",
+      "phase": 7,
+      "description": "Mark all as read button works",
+      "steps": [
+        "Create app/api/articles/mark-all-read/route.ts",
+        "Accept filter params (feedId, folderId, or all)",
+        "Update all matching articles to isRead: true",
+        "Button in article list header triggers API",
+        "Update UI and unread counts"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F091",
+      "category": "polish",
+      "phase": 7,
+      "description": "Feed management dialog for editing and deleting",
+      "steps": [
+        "Create components/manage-feeds-dialog.tsx",
+        "List all feeds with edit/delete options",
+        "Allow renaming feed",
+        "Allow moving feed to different folder",
+        "Allow deleting feed with confirmation",
+        "Accessible from Settings page"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F092",
+      "category": "polish",
+      "phase": 7,
+      "description": "Folder management for creating and editing folders",
+      "steps": [
+        "Add 'New Folder' option in sidebar",
+        "Allow renaming folders",
+        "Allow deleting empty folders",
+        "Allow reordering folders via drag-drop or position"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F093",
+      "category": "polish",
+      "phase": 7,
+      "description": "Loading states throughout the app",
+      "steps": [
+        "Show skeleton while loading article list",
+        "Show skeleton while loading sidebar",
+        "Show spinner while refreshing feed",
+        "Show spinner while extracting content"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F094",
+      "category": "polish",
+      "phase": 7,
+      "description": "App metadata and title updates per view",
+      "steps": [
+        "Update page title based on current view",
+        "Show unread count in title (e.g., '(12) Inbox - Satiety')",
+        "Add proper meta description"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F095",
+      "category": "polish",
+      "phase": 7,
+      "description": "Favicon and app icons",
+      "steps": [
+        "Create app icon",
+        "Add favicon.ico",
+        "Add apple-touch-icon",
+        "Add manifest.json for PWA"
+      ],
+      "passes": false
+    }
+  ]
+}
