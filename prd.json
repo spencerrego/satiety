@@ -837,7 +837,7 @@
         "Add 'Go to Read Later' command with g l shortcut display",
         "Selecting command navigates to view"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F062",
