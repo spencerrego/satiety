@@ -1,11 +1,11 @@
 import { getArticles } from "@/lib/db/queries/articles"
-import { FeedLayout } from "@/components/feed-layout"
+import { FeedPageClient } from "@/components/feed-page-client"
 
 export default async function ReadLaterPage() {
   const articles = await getArticles({ isReadLater: true })
 
   return (
-    <FeedLayout
+    <FeedPageClient
       title="Read Later"
       articles={articles}
       emptyMessage="No articles saved for later"

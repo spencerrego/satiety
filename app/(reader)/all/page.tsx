@@ -1,11 +1,11 @@
 import { getArticles } from "@/lib/db/queries/articles"
-import { FeedLayout } from "@/components/feed-layout"
+import { FeedPageClient } from "@/components/feed-page-client"
 
 export default async function AllArticlesPage() {
   const articles = await getArticles({})
 
   return (
-    <FeedLayout
+    <FeedPageClient
       title="All Articles"
       articles={articles}
       emptyMessage="No articles yet"

@@ -1196,7 +1196,7 @@
         "Button in article list header triggers API",
         "Update UI and unread counts"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F091",

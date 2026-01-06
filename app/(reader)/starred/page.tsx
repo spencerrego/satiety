@@ -1,11 +1,11 @@
 import { getArticles } from "@/lib/db/queries/articles"
-import { FeedLayout } from "@/components/feed-layout"
+import { FeedPageClient } from "@/components/feed-page-client"
 
 export default async function StarredPage() {
   const articles = await getArticles({ isStarred: true })
 
   return (
-    <FeedLayout
+    <FeedPageClient
       title="Starred"
       articles={articles}
       emptyMessage="No starred articles"

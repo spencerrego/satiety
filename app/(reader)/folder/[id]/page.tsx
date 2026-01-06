@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { getArticles } from "@/lib/db/queries/articles"
 import { getFolderById } from "@/lib/db/queries/feeds"
-import { FeedLayout } from "@/components/feed-layout"
+import { FeedPageClient } from "@/components/feed-page-client"
 
 type Params = Promise<{ id: string }>
 
@@ -22,9 +22,10 @@ export default async function FolderPage({ params }: { params: Params }) {
   const articles = await getArticles({ folderId })
 
   return (
-    <FeedLayout
+    <FeedPageClient
       title={folder.name}
       articles={articles}
+      folderId={folderId}
       emptyMessage={`No articles in ${folder.name}`}
       emptyAction="Articles from feeds in this folder will appear here"
     />
