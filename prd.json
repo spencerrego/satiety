@@ -986,7 +986,7 @@
         "Show loading state",
         "Update article list with new articles"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F074",

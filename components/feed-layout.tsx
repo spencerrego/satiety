@@ -220,6 +220,7 @@ export function FeedLayout({
     onOpenOriginal: handleOpenOriginal,
     onExtractContent: handleExtractContent,
     onToggleFullscreen: handleToggleFullscreen,
+    onRefresh,
     enabled: !isLoading && articles.length > 0,
   })
 
