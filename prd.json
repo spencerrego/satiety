@@ -167,7 +167,7 @@
         "Update app/page.tsx to redirect to /inbox",
         "Verify navigation works"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F012",
