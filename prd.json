@@ -464,7 +464,7 @@
         "Update selected article state",
         "Apply selected styling to row"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F034",
