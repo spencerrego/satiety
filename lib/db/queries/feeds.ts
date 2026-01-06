@@ -116,3 +116,12 @@ export async function getTotalUnreadCount(): Promise<number> {
 
   return result?.count ?? 0
 }
+
+export async function getFolderById(id: number) {
+  const [result] = await db
+    .select()
+    .from(folders)
+    .where(eq(folders.id, id))
+
+  return result ?? null
+}

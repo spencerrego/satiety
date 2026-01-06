@@ -662,7 +662,7 @@
         "Render feed-layout with articles",
         "Show 'Inbox' in header"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F049",
@@ -675,7 +675,7 @@
         "Render feed-layout with articles",
         "Show 'All Articles' in header"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F050",
@@ -688,7 +688,7 @@
         "Render feed-layout with articles",
         "Show 'Starred' in header"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F051",
@@ -701,7 +701,7 @@
         "Render feed-layout with articles",
         "Show 'Read Later' in header"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F052",
@@ -714,7 +714,7 @@
         "Render feed-layout with articles",
         "Show folder name in header"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F053",
@@ -728,7 +728,7 @@
         "Show feed name in header",
         "Add refresh button to header"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F054",

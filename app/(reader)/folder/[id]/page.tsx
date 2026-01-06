@@ -1,0 +1,32 @@
+import { notFound } from "next/navigation"
+import { getArticles } from "@/lib/db/queries/articles"
+import { getFolderById } from "@/lib/db/queries/feeds"
+import { FeedLayout } from "@/components/feed-layout"
+
+type Params = Promise<{ id: string }>
+
+export default async function FolderPage({ params }: { params: Params }) {
+  const { id } = await params
+  const folderId = parseInt(id, 10)
+
+  if (isNaN(folderId)) {
+    notFound()
+  }
+
+  const folder = await getFolderById(folderId)
+
+  if (!folder) {
+    notFound()
+  }
+
+  const articles = await getArticles({ folderId })
+
+  return (
+    <FeedLayout
+      title={folder.name}
+      articles={articles}
+      emptyMessage={`No articles in ${folder.name}`}
+      emptyAction="Articles from feeds in this folder will appear here"
+    />
+  )
+}
