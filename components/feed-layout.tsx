@@ -258,6 +258,10 @@ export function FeedLayout({
               articles={articles}
               selectedId={selectedIndex >= 0 ? articles[selectedIndex]?.id : selectedArticle?.id}
               onSelect={handleArticleSelect}
+              onToggleRead={handleToggleRead}
+              onToggleStar={handleToggleStar}
+              onToggleReadLater={handleToggleReadLater}
+              onOpenOriginal={handleOpenOriginal}
               emptyMessage={emptyMessage}
               emptyAction={emptyAction}
               setArticleRef={setArticleRef}

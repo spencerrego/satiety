@@ -3,12 +3,17 @@
 import * as React from "react"
 import { StarIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { ArticleContextMenu } from "@/components/article-context-menu"
 import type { ArticleWithFeed } from "@/lib/db/queries/articles"
 
 interface ArticleRowProps {
   article: ArticleWithFeed
   isSelected?: boolean
   onClick?: () => void
+  onToggleRead?: () => void
+  onToggleStar?: () => void
+  onToggleReadLater?: () => void
+  onOpenOriginal?: () => void
 }
 
 function formatRelativeTime(date: Date | null): string {
@@ -32,10 +37,17 @@ function formatRelativeTime(date: Date | null): string {
 }
 
 export const ArticleRow = React.forwardRef<HTMLDivElement, ArticleRowProps>(
-  function ArticleRow({ article, isSelected, onClick }, ref) {
+  function ArticleRow({ article, isSelected, onClick, onToggleRead, onToggleStar, onToggleReadLater, onOpenOriginal }, ref) {
     return (
       <div ref={ref}>
-        <button
+        <ArticleContextMenu
+          article={article}
+          onToggleRead={onToggleRead}
+          onToggleStar={onToggleStar}
+          onToggleReadLater={onToggleReadLater}
+          onOpenOriginal={onOpenOriginal}
+        >
+          <button
           type="button"
           onClick={onClick}
           className={cn(
@@ -85,6 +97,7 @@ export const ArticleRow = React.forwardRef<HTMLDivElement, ArticleRowProps>(
             )}
           </div>
         </button>
+        </ArticleContextMenu>
       </div>
     )
   }

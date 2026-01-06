@@ -10,6 +10,10 @@ interface ArticleListProps {
   articles: ArticleWithFeed[]
   selectedId?: number | null
   onSelect?: (article: ArticleWithFeed) => void
+  onToggleRead?: (article: ArticleWithFeed) => void
+  onToggleStar?: (article: ArticleWithFeed) => void
+  onToggleReadLater?: (article: ArticleWithFeed) => void
+  onOpenOriginal?: (article: ArticleWithFeed) => void
   emptyMessage?: string
   emptyAction?: React.ReactNode
   setArticleRef?: (id: number, ref: HTMLDivElement | null) => void
@@ -19,6 +23,10 @@ export function ArticleList({
   articles,
   selectedId,
   onSelect,
+  onToggleRead,
+  onToggleStar,
+  onToggleReadLater,
+  onOpenOriginal,
   emptyMessage,
   emptyAction,
   setArticleRef,
@@ -36,6 +44,10 @@ export function ArticleList({
             article={article}
             isSelected={selectedId === article.id}
             onClick={() => onSelect?.(article)}
+            onToggleRead={() => onToggleRead?.(article)}
+            onToggleStar={() => onToggleStar?.(article)}
+            onToggleReadLater={() => onToggleReadLater?.(article)}
+            onOpenOriginal={() => onOpenOriginal?.(article)}
             ref={(ref: HTMLDivElement | null) => setArticleRef?.(article.id, ref)}
           />
         ))}
