@@ -345,7 +345,7 @@
         "Display results (feeds imported, errors)",
         "Accessible from Settings page"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F025",
