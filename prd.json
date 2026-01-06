@@ -1144,7 +1144,7 @@
         "Add OPML import section",
         "Save preferences to userPrefs table"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F087",
