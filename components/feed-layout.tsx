@@ -164,6 +164,13 @@ export function FeedLayout({
     }
   }, [selectedArticle])
 
+  const handleOpenOriginal = React.useCallback((article?: ArticleWithFeed) => {
+    const targetArticle = article || selectedArticle
+    if (targetArticle?.url) {
+      window.open(targetArticle.url, "_blank", "noopener,noreferrer")
+    }
+  }, [selectedArticle])
+
   useKeyboardNavigation({
     items: articles,
     selectedIndex,
@@ -173,14 +180,9 @@ export function FeedLayout({
     onToggleStar: handleToggleStar,
     onToggleRead: handleToggleRead,
     onToggleReadLater: handleToggleReadLater,
+    onOpenOriginal: handleOpenOriginal,
     enabled: !isLoading && articles.length > 0,
   })
-
-  const handleOpenOriginal = React.useCallback(() => {
-    if (selectedArticle?.url) {
-      window.open(selectedArticle.url, "_blank", "noopener,noreferrer")
-    }
-  }, [selectedArticle])
 
   const handleExtractContent = React.useCallback(async () => {
     if (!selectedArticle) return

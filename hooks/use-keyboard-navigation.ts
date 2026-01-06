@@ -11,6 +11,7 @@ interface UseKeyboardNavigationOptions<T> {
   onToggleStar?: (item: T) => void
   onToggleRead?: (item: T) => void
   onToggleReadLater?: (item: T) => void
+  onOpenOriginal?: (item: T) => void
   enabled?: boolean
 }
 
@@ -23,6 +24,7 @@ export function useKeyboardNavigation<T>({
   onToggleStar,
   onToggleRead,
   onToggleReadLater,
+  onOpenOriginal,
   enabled = true,
 }: UseKeyboardNavigationOptions<T>) {
   React.useEffect(() => {
@@ -86,12 +88,19 @@ export function useKeyboardNavigation<T>({
             onToggleReadLater(items[selectedIndex])
           }
           break
+
+        case "v":
+          e.preventDefault()
+          if (selectedIndex >= 0 && selectedIndex < items.length && onOpenOriginal) {
+            onOpenOriginal(items[selectedIndex])
+          }
+          break
       }
     }
 
     document.addEventListener("keydown", handleKeyDown)
     return () => document.removeEventListener("keydown", handleKeyDown)
-  }, [enabled, items, selectedIndex, onSelect, onOpen, onClose, onToggleStar, onToggleRead, onToggleReadLater])
+  }, [enabled, items, selectedIndex, onSelect, onOpen, onClose, onToggleStar, onToggleRead, onToggleReadLater, onOpenOriginal])
 
   const scrollToSelected = React.useCallback((element: HTMLElement | null) => {
     element?.scrollIntoView({ block: "nearest", behavior: "smooth" })

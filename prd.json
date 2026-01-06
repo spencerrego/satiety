@@ -950,7 +950,7 @@
         "Listen for v key when article is selected",
         "Open article URL in new tab"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F071",
