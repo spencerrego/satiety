@@ -107,3 +107,118 @@ export function isFeedUrl(url: string): boolean {
 
   return false
 }
+
+export async function discoverFeedFromWebsite(websiteUrl: string): Promise<string | null> {
+  try {
+    const urlObj = new URL(websiteUrl)
+    const baseUrl = `${urlObj.protocol}//${urlObj.host}`
+
+    const response = await fetch(websiteUrl, {
+      headers: {
+        "User-Agent": "Satiety/1.0 (RSS Reader)",
+        Accept: "text/html",
+      },
+    })
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch website: ${response.status}`)
+    }
+
+    const html = await response.text()
+
+    const linkMatches = html.matchAll(
+      /<link[^>]*type=["']application\/(?:rss|atom)\+xml["'][^>]*>/gi
+    )
+
+    for (const match of linkMatches) {
+      const hrefMatch = match[0].match(/href=["']([^"']+)["']/i)
+      if (hrefMatch) {
+        return resolveUrl(hrefMatch[1], baseUrl, urlObj.protocol)
+      }
+    }
+
+    const alternateMatches = html.matchAll(
+      /<link[^>]*rel=["']alternate["'][^>]*>/gi
+    )
+
+    for (const match of alternateMatches) {
+      const linkTag = match[0]
+      if (linkTag.includes("application/rss+xml") || linkTag.includes("application/atom+xml")) {
+        const hrefMatch = linkTag.match(/href=["']([^"']+)["']/i)
+        if (hrefMatch) {
+          return resolveUrl(hrefMatch[1], baseUrl, urlObj.protocol)
+        }
+      }
+    }
+
+    const commonPaths = [
+      "/feed",
+      "/rss",
+      "/feed.xml",
+      "/rss.xml",
+      "/atom.xml",
+      "/feed.rss",
+      "/index.xml",
+      "/blog/feed",
+      "/blog/rss",
+    ]
+
+    for (const path of commonPaths) {
+      try {
+        const feedUrl = `${baseUrl}${path}`
+        const feedResponse = await fetch(feedUrl, {
+          method: "HEAD",
+          headers: {
+            "User-Agent": "Satiety/1.0 (RSS Reader)",
+          },
+        })
+
+        if (feedResponse.ok) {
+          const contentType = feedResponse.headers.get("content-type") ?? ""
+          if (
+            contentType.includes("xml") ||
+            contentType.includes("rss") ||
+            contentType.includes("atom") ||
+            contentType.includes("json")
+          ) {
+            return feedUrl
+          }
+        }
+      } catch {
+        continue
+      }
+    }
+
+    return null
+  } catch {
+    return null
+  }
+}
+
+function resolveUrl(href: string, baseUrl: string, protocol: string): string {
+  if (href.startsWith("http")) {
+    return href
+  } else if (href.startsWith("//")) {
+    return `${protocol}${href}`
+  } else if (href.startsWith("/")) {
+    return `${baseUrl}${href}`
+  } else {
+    return `${baseUrl}/${href}`
+  }
+}
+
+export async function discoverFeed(url: string): Promise<DiscoveredFeed> {
+  if (isFeedUrl(url)) {
+    try {
+      return await discoverFeedFromUrl(url)
+    } catch {
+    }
+  }
+
+  const feedUrl = await discoverFeedFromWebsite(url)
+  if (feedUrl) {
+    return await discoverFeedFromUrl(feedUrl)
+  }
+
+  return await discoverFeedFromUrl(url)
+}

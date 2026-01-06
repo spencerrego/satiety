@@ -193,7 +193,7 @@
         "Try common feed paths (/feed, /rss, /atom.xml, /feed.xml, /rss.xml)",
         "Return discovered feed URL or error if none found"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F014",
