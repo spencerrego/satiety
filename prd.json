@@ -809,7 +809,7 @@
         "Open CommandDialog when triggered",
         "Focus search input when opened"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F060",
@@ -823,7 +823,7 @@
         "Display article results in command palette",
         "Selecting article navigates to it"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F061",
