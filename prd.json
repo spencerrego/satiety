@@ -962,7 +962,7 @@
         "Trigger content extraction API",
         "Update reader with full content"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F072",

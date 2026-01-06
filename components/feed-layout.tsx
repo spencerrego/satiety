@@ -171,6 +171,34 @@ export function FeedLayout({
     }
   }, [selectedArticle])
 
+  const handleExtractContent = React.useCallback(async (article?: ArticleWithFeed) => {
+    const targetArticle = article || selectedArticle
+    if (!targetArticle) return
+
+    setIsExtracting(true)
+    try {
+      const response = await fetch(`/api/articles/${targetArticle.id}/extract`, {
+        method: "POST",
+      })
+      if (response.ok) {
+        const updatedArticle = await response.json()
+        if (targetArticle.id === selectedArticle?.id) {
+          setSelectedArticle((prev) =>
+            prev ? { ...prev, content: updatedArticle.content } : null
+          )
+        }
+        toast.success("Full content extracted")
+      } else {
+        toast.error("Failed to extract content")
+      }
+    } catch (error) {
+      console.error("Failed to extract content:", error)
+      toast.error("Failed to extract content")
+    } finally {
+      setIsExtracting(false)
+    }
+  }, [selectedArticle])
+
   useKeyboardNavigation({
     items: articles,
     selectedIndex,
@@ -181,29 +209,9 @@ export function FeedLayout({
     onToggleRead: handleToggleRead,
     onToggleReadLater: handleToggleReadLater,
     onOpenOriginal: handleOpenOriginal,
+    onExtractContent: handleExtractContent,
     enabled: !isLoading && articles.length > 0,
   })
-
-  const handleExtractContent = React.useCallback(async () => {
-    if (!selectedArticle) return
-
-    setIsExtracting(true)
-    try {
-      const response = await fetch(`/api/articles/${selectedArticle.id}/extract`, {
-        method: "POST",
-      })
-      if (response.ok) {
-        const updatedArticle = await response.json()
-        setSelectedArticle((prev) =>
-          prev ? { ...prev, content: updatedArticle.content } : null
-        )
-      }
-    } catch (error) {
-      console.error("Failed to extract content:", error)
-    } finally {
-      setIsExtracting(false)
-    }
-  }, [selectedArticle])
 
   const setArticleRef = React.useCallback((id: number, ref: HTMLDivElement | null) => {
     if (ref) {
