@@ -331,7 +331,7 @@
         "Create folders and feeds in database",
         "Return import summary"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F024",
