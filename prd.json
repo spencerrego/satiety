@@ -1182,7 +1182,7 @@
         "Add hamburger menu button",
         "Close sidebar on navigation"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F090",

@@ -1,11 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
+import { usePathname } from "next/navigation"
+import { SidebarProvider, SidebarInset, useSidebar } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import { CommandPalette } from "@/components/command-palette"
 import { AddFeedDialog } from "@/components/add-feed-dialog"
 import { ShortcutsDialog } from "@/components/shortcuts-dialog"
+import { MobileHeader } from "@/components/mobile-header"
 import { useGoShortcuts } from "@/hooks/use-go-shortcuts"
 import { useGlobalShortcuts } from "@/hooks/use-global-shortcuts"
 import type { FolderWithFeeds, FeedWithCount } from "@/lib/db/queries/feeds"
@@ -19,7 +21,7 @@ interface SidebarWrapperProps {
   children: React.ReactNode
 }
 
-export function SidebarWrapper({
+function SidebarContent({
   folders,
   uncategorizedFeeds,
   unreadCount,
@@ -27,8 +29,17 @@ export function SidebarWrapper({
   readLaterCount,
   children,
 }: SidebarWrapperProps) {
+  const pathname = usePathname()
+  const { setOpenMobile, isMobile } = useSidebar()
   const [addFeedOpen, setAddFeedOpen] = React.useState(false)
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
+
+  // Close mobile sidebar on navigation
+  React.useEffect(() => {
+    if (isMobile) {
+      setOpenMobile(false)
+    }
+  }, [pathname, isMobile, setOpenMobile])
 
   useGoShortcuts()
   useGlobalShortcuts({
@@ -49,7 +60,7 @@ export function SidebarWrapper({
   const folderList = folders.map((f) => ({ id: f.folder.id, name: f.folder.name }))
 
   return (
-    <SidebarProvider>
+    <>
       <AppSidebar
         folders={folders}
         uncategorizedFeeds={uncategorizedFeeds}
@@ -57,7 +68,10 @@ export function SidebarWrapper({
         starredCount={starredCount}
         readLaterCount={readLaterCount}
       />
-      <SidebarInset>{children}</SidebarInset>
+      <SidebarInset>
+        <MobileHeader />
+        {children}
+      </SidebarInset>
       <CommandPalette feeds={allFeeds} />
       <AddFeedDialog
         folders={folderList}
@@ -68,6 +82,14 @@ export function SidebarWrapper({
         open={shortcutsOpen}
         onOpenChange={setShortcutsOpen}
       />
+    </>
+  )
+}
+
+export function SidebarWrapper(props: SidebarWrapperProps) {
+  return (
+    <SidebarProvider>
+      <SidebarContent {...props} />
     </SidebarProvider>
   )
 }
