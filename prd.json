@@ -373,7 +373,7 @@
         "Support limit and offset pagination",
         "Order by publishedAt descending"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F027",
