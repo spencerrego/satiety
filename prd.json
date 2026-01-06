@@ -316,7 +316,7 @@
         "Click opens Add Feed dialog",
         "After successful add, dialog closes and sidebar updates"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F023",
