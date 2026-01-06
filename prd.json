@@ -1224,7 +1224,7 @@
         "Allow deleting empty folders",
         "Allow reordering folders via drag-drop or position"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F093",
