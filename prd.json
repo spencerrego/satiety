@@ -181,7 +181,7 @@
         "Extract favicon URL from site",
         "Return structured feed info"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F013",
