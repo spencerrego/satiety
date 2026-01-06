@@ -1,0 +1,16 @@
+{
+  "name": "Satiety",
+  "short_name": "Satiety",
+  "description": "A Linear-inspired RSS/Atom feed aggregator",
+  "start_url": "/inbox",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

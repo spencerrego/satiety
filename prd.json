@@ -1262,7 +1262,7 @@
         "Add apple-touch-icon",
         "Add manifest.json for PWA"
       ],
-      "passes": false
+      "passes": true
     }
   ]
 }

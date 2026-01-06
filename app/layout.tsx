@@ -21,6 +21,16 @@ export const metadata: Metadata = {
     template: "%s - Satiety",
   },
   description: "A Linear-inspired RSS/Atom feed aggregator with full keyboard navigation, command palette, and clean reading experience",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Satiety",
+  },
 }
 
 export default function RootLayout({
