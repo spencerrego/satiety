@@ -39,6 +39,7 @@ export function FeedLayout({
   emptyAction,
 }: FeedLayoutProps) {
   const [selectedArticle, setSelectedArticle] = React.useState<ArticleWithFeed | null>(null)
+  const [isExtracting, setIsExtracting] = React.useState(false)
 
   const handleArticleSelect = React.useCallback(async (article: ArticleWithFeed) => {
     setSelectedArticle(article)
@@ -99,6 +100,27 @@ export function FeedLayout({
     }
   }, [selectedArticle])
 
+  const handleExtractContent = React.useCallback(async () => {
+    if (!selectedArticle) return
+
+    setIsExtracting(true)
+    try {
+      const response = await fetch(`/api/articles/${selectedArticle.id}/extract`, {
+        method: "POST",
+      })
+      if (response.ok) {
+        const updatedArticle = await response.json()
+        setSelectedArticle((prev) =>
+          prev ? { ...prev, content: updatedArticle.content } : null
+        )
+      }
+    } catch (error) {
+      console.error("Failed to extract content:", error)
+    } finally {
+      setIsExtracting(false)
+    }
+  }, [selectedArticle])
+
   const unreadCount = articles.filter((a) => !a.isRead).length
 
   return (
@@ -140,6 +162,8 @@ export function FeedLayout({
             onToggleStar={handleToggleStar}
             onToggleReadLater={handleToggleReadLater}
             onOpenOriginal={handleOpenOriginal}
+            onExtractContent={handleExtractContent}
+            isExtracting={isExtracting}
           />
         ) : (
           <div className="flex flex-col items-center justify-center h-full text-muted-foreground">

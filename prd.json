@@ -635,7 +635,7 @@
         "Update article content in database",
         "Return updated article"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F047",
@@ -649,7 +649,7 @@
         "Update reader with full content",
         "Works with keyboard shortcut (e)"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F048",
