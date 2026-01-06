@@ -110,6 +110,33 @@ export function FeedLayout({
     }
   }, [selectedArticle])
 
+  const handleToggleRead = React.useCallback(async (article?: ArticleWithFeed) => {
+    const targetArticle = article || selectedArticle
+    if (!targetArticle) return
+
+    const newRead = !targetArticle.isRead
+    const updateSelectedIfMatches = (isRead: boolean) => {
+      if (targetArticle.id === selectedArticle?.id) {
+        setSelectedArticle((prev) => prev ? { ...prev, isRead, readAt: isRead ? new Date() : null } : null)
+      }
+    }
+
+    updateSelectedIfMatches(newRead)
+
+    try {
+      await fetch(`/api/articles/${targetArticle.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isRead: newRead }),
+      })
+      toast.success(newRead ? "Marked as read" : "Marked as unread")
+    } catch (error) {
+      console.error("Failed to toggle read:", error)
+      updateSelectedIfMatches(!newRead)
+      toast.error("Failed to update article")
+    }
+  }, [selectedArticle])
+
   useKeyboardNavigation({
     items: articles,
     selectedIndex,
@@ -117,6 +144,7 @@ export function FeedLayout({
     onOpen: handleOpen,
     onClose: handleClose,
     onToggleStar: handleToggleStar,
+    onToggleRead: handleToggleRead,
     enabled: !isLoading && articles.length > 0,
   })
 

@@ -926,7 +926,7 @@
         "Update UI immediately (optimistic)",
         "Update unread counts"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F069",
