@@ -57,7 +57,7 @@
         "Define userPrefs table with theme, defaultView, readingView preferences",
         "Add proper indexes for query performance"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F004",
