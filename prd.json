@@ -206,7 +206,7 @@
         "Return feeds grouped by folder",
         "Include unread count per feed"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F015",
