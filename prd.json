@@ -95,7 +95,7 @@
         "Create lib/feeds/extractor.ts",
         "Verify can extract full article content from URL"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F007",
