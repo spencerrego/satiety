@@ -1093,7 +1093,7 @@
         "Revert on API error",
         "Show error toast if API fails"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F083",
@@ -1105,7 +1105,7 @@
         "Show toast for: article starred, article saved to read later, feed added, feed refreshed, all marked as read",
         "Show error toast for failures"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F084",
