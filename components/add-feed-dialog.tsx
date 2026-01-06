@@ -46,10 +46,15 @@ interface AddFeedDialogProps {
   trigger?: React.ReactNode
   folders?: Folder[]
   onFeedAdded?: (feed: { id: number; title: string }) => void
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
 }
 
-export function AddFeedDialog({ trigger, folders = [], onFeedAdded }: AddFeedDialogProps) {
-  const [open, setOpen] = React.useState(false)
+export function AddFeedDialog({ trigger, folders = [], onFeedAdded, open: controlledOpen, onOpenChange }: AddFeedDialogProps) {
+  const [internalOpen, setInternalOpen] = React.useState(false)
+  const isControlled = controlledOpen !== undefined
+  const open = isControlled ? controlledOpen : internalOpen
+  const setOpen = isControlled ? (onOpenChange ?? (() => {})) : setInternalOpen
   const [url, setUrl] = React.useState("")
   const [folderId, setFolderId] = React.useState<string>("")
   const [discoveryState, setDiscoveryState] = React.useState<DiscoveryState>({ status: "idle" })

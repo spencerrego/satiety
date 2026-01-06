@@ -4,7 +4,9 @@ import * as React from "react"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import { CommandPalette } from "@/components/command-palette"
+import { AddFeedDialog } from "@/components/add-feed-dialog"
 import { useGoShortcuts } from "@/hooks/use-go-shortcuts"
+import { useGlobalShortcuts } from "@/hooks/use-global-shortcuts"
 import type { FolderWithFeeds, FeedWithCount } from "@/lib/db/queries/feeds"
 
 interface SidebarWrapperProps {
@@ -24,7 +26,12 @@ export function SidebarWrapper({
   readLaterCount,
   children,
 }: SidebarWrapperProps) {
+  const [addFeedOpen, setAddFeedOpen] = React.useState(false)
+
   useGoShortcuts()
+  useGlobalShortcuts({
+    onAddFeed: () => setAddFeedOpen(true),
+  })
 
   const allFeeds = React.useMemo(() => {
     const folderFeeds = folders.flatMap((f) => f.feeds)
@@ -35,6 +42,8 @@ export function SidebarWrapper({
       unreadCount: feed.unreadCount,
     }))
   }, [folders, uncategorizedFeeds])
+
+  const folderList = folders.map((f) => ({ id: f.folder.id, name: f.folder.name }))
 
   return (
     <SidebarProvider>
@@ -47,6 +56,11 @@ export function SidebarWrapper({
       />
       <SidebarInset>{children}</SidebarInset>
       <CommandPalette feeds={allFeeds} />
+      <AddFeedDialog
+        folders={folderList}
+        open={addFeedOpen}
+        onOpenChange={setAddFeedOpen}
+      />
     </SidebarProvider>
   )
 }

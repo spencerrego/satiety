@@ -1055,7 +1055,7 @@
         "Listen for n key globally",
         "Open Add Feed dialog"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F080",
