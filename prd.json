@@ -851,7 +851,7 @@
         "Add 'Open keyboard shortcuts' command",
         "Selecting command triggers action"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F063",

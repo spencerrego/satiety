@@ -8,6 +8,10 @@ import {
   StarIcon,
   BookmarkIcon,
   RssIcon,
+  PlusIcon,
+  RefreshCwIcon,
+  CheckCheckIcon,
+  KeyboardIcon,
 } from "lucide-react"
 
 import {
@@ -19,6 +23,7 @@ import {
   CommandItem,
   CommandList,
   CommandShortcut,
+  CommandSeparator,
 } from "@/components/ui/command"
 
 interface SearchResult {
@@ -33,7 +38,19 @@ interface SearchResult {
   feedFaviconUrl: string | null
 }
 
-export function CommandPalette() {
+interface CommandPaletteProps {
+  onAddFeed?: () => void
+  onRefreshFeed?: () => void
+  onMarkAllRead?: () => void
+  onOpenShortcuts?: () => void
+}
+
+export function CommandPalette({
+  onAddFeed,
+  onRefreshFeed,
+  onMarkAllRead,
+  onOpenShortcuts,
+}: CommandPaletteProps) {
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
   const [results, setResults] = React.useState<SearchResult[]>([])
@@ -93,6 +110,15 @@ export function CommandPalette() {
       router.push(`/feed/${feedId}?article=${articleId}`)
     },
     [router]
+  )
+
+  const handleAction = React.useCallback(
+    (action: (() => void) | undefined) => {
+      setOpen(false)
+      setQuery("")
+      action?.()
+    },
+    []
   )
 
   return (
@@ -157,6 +183,31 @@ export function CommandPalette() {
                   <BookmarkIcon className="h-4 w-4" />
                   <span>Go to Read Later</span>
                   <CommandShortcut>g l</CommandShortcut>
+                </CommandItem>
+              </CommandGroup>
+
+              <CommandSeparator />
+
+              <CommandGroup heading="Actions">
+                <CommandItem onSelect={() => handleAction(onAddFeed)}>
+                  <PlusIcon className="h-4 w-4" />
+                  <span>Add new feed</span>
+                  <CommandShortcut>n</CommandShortcut>
+                </CommandItem>
+                <CommandItem onSelect={() => handleAction(onRefreshFeed)}>
+                  <RefreshCwIcon className="h-4 w-4" />
+                  <span>Refresh current feed</span>
+                  <CommandShortcut>r</CommandShortcut>
+                </CommandItem>
+                <CommandItem onSelect={() => handleAction(onMarkAllRead)}>
+                  <CheckCheckIcon className="h-4 w-4" />
+                  <span>Mark all as read</span>
+                  <CommandShortcut>Shift+A</CommandShortcut>
+                </CommandItem>
+                <CommandItem onSelect={() => handleAction(onOpenShortcuts)}>
+                  <KeyboardIcon className="h-4 w-4" />
+                  <span>Keyboard shortcuts</span>
+                  <CommandShortcut>?</CommandShortcut>
                 </CommandItem>
               </CommandGroup>
             </>
