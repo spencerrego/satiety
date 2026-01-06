@@ -156,7 +156,7 @@
         "Add feeds section placeholder",
         "Add footer with Add Feed and Settings buttons"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F011",
