@@ -533,7 +533,7 @@
         "Include close button and back navigation",
         "Render article-reader inside modal"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F039",
