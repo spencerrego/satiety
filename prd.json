@@ -863,7 +863,7 @@
         "Filter feeds by search query",
         "Selecting feed navigates to /feed/[id]"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F064",

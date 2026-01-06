@@ -1,7 +1,9 @@
 "use client"
 
+import * as React from "react"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
+import { CommandPalette } from "@/components/command-palette"
 import type { FolderWithFeeds, FeedWithCount } from "@/lib/db/queries/feeds"
 
 interface SidebarWrapperProps {
@@ -21,6 +23,16 @@ export function SidebarWrapper({
   readLaterCount,
   children,
 }: SidebarWrapperProps) {
+  const allFeeds = React.useMemo(() => {
+    const folderFeeds = folders.flatMap((f) => f.feeds)
+    return [...folderFeeds, ...uncategorizedFeeds].map((feed) => ({
+      id: feed.id,
+      title: feed.title,
+      faviconUrl: feed.faviconUrl,
+      unreadCount: feed.unreadCount,
+    }))
+  }, [folders, uncategorizedFeeds])
+
   return (
     <SidebarProvider>
       <AppSidebar
@@ -31,6 +43,7 @@ export function SidebarWrapper({
         readLaterCount={readLaterCount}
       />
       <SidebarInset>{children}</SidebarInset>
+      <CommandPalette feeds={allFeeds} />
     </SidebarProvider>
   )
 }

@@ -38,7 +38,15 @@ interface SearchResult {
   feedFaviconUrl: string | null
 }
 
+interface Feed {
+  id: number
+  title: string
+  faviconUrl: string | null
+  unreadCount: number
+}
+
 interface CommandPaletteProps {
+  feeds?: Feed[]
   onAddFeed?: () => void
   onRefreshFeed?: () => void
   onMarkAllRead?: () => void
@@ -46,6 +54,7 @@ interface CommandPaletteProps {
 }
 
 export function CommandPalette({
+  feeds = [],
   onAddFeed,
   onRefreshFeed,
   onMarkAllRead,
@@ -94,6 +103,14 @@ export function CommandPalette({
     return () => clearTimeout(debounce)
   }, [query])
 
+  const filteredFeeds = React.useMemo(() => {
+    if (!query) return feeds
+    const lowerQuery = query.toLowerCase()
+    return feeds.filter((feed) =>
+      feed.title.toLowerCase().includes(lowerQuery)
+    )
+  }, [feeds, query])
+
   const handleSelect = React.useCallback(
     (value: string) => {
       setOpen(false)
@@ -121,11 +138,13 @@ export function CommandPalette({
     []
   )
 
+  const showFeeds = filteredFeeds.length > 0 && (query.length === 0 || query.length >= 1)
+
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
       <Command shouldFilter={false}>
         <CommandInput
-          placeholder="Search articles or commands..."
+          placeholder="Search articles, feeds, or commands..."
           value={query}
           onValueChange={setQuery}
         />
@@ -156,6 +175,33 @@ export function CommandPalette({
                       {article.feedTitle}
                     </span>
                   </div>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          )}
+
+          {showFeeds && (
+            <CommandGroup heading="Feeds">
+              {filteredFeeds.slice(0, 8).map((feed) => (
+                <CommandItem
+                  key={feed.id}
+                  onSelect={() => handleSelect(`/feed/${feed.id}`)}
+                >
+                  {feed.faviconUrl ? (
+                    <img
+                      src={feed.faviconUrl}
+                      alt=""
+                      className="h-4 w-4 rounded"
+                    />
+                  ) : (
+                    <RssIcon className="h-4 w-4" />
+                  )}
+                  <span className="truncate">{feed.title}</span>
+                  {feed.unreadCount > 0 && (
+                    <span className="ml-auto text-xs text-muted-foreground">
+                      {feed.unreadCount}
+                    </span>
+                  )}
                 </CommandItem>
               ))}
             </CommandGroup>
