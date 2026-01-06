@@ -998,7 +998,7 @@
         "Listen for g key followed by i",
         "Navigate to /inbox"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F075",
@@ -1009,7 +1009,7 @@
         "Listen for g key followed by a",
         "Navigate to /all"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F076",
@@ -1020,7 +1020,7 @@
         "Listen for g key followed by s",
         "Navigate to /starred"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F077",
@@ -1031,7 +1031,7 @@
         "Listen for g key followed by l",
         "Navigate to /read-later"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F078",
