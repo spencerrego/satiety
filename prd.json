@@ -973,7 +973,7 @@
         "Listen for f key when reader is open",
         "Toggle between panel and modal mode"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F073",

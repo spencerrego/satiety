@@ -12,6 +12,7 @@ import { ArticleList } from "@/components/article-list"
 import { ArticleListHeader } from "@/components/article-list-header"
 import { ArticleListSkeleton } from "@/components/article-list-skeleton"
 import { ArticleReader } from "@/components/article-reader"
+import { ArticleModal } from "@/components/article-modal"
 import { useKeyboardNavigation } from "@/hooks/use-keyboard-navigation"
 import type { ArticleWithFeed } from "@/lib/db/queries/articles"
 
@@ -43,6 +44,7 @@ export function FeedLayout({
   const [selectedArticle, setSelectedArticle] = React.useState<ArticleWithFeed | null>(null)
   const [selectedIndex, setSelectedIndex] = React.useState(-1)
   const [isExtracting, setIsExtracting] = React.useState(false)
+  const [isFullscreen, setIsFullscreen] = React.useState(false)
   const articleRefs = React.useRef<Map<number, HTMLDivElement>>(new Map())
 
   const handleArticleSelect = React.useCallback(async (article: ArticleWithFeed) => {
@@ -81,6 +83,7 @@ export function FeedLayout({
 
   const handleClose = React.useCallback(() => {
     setSelectedArticle(null)
+    setIsFullscreen(false)
   }, [])
 
   const handleToggleStar = React.useCallback(async (article?: ArticleWithFeed) => {
@@ -199,6 +202,12 @@ export function FeedLayout({
     }
   }, [selectedArticle])
 
+  const handleToggleFullscreen = React.useCallback(() => {
+    if (selectedArticle) {
+      setIsFullscreen((prev) => !prev)
+    }
+  }, [selectedArticle])
+
   useKeyboardNavigation({
     items: articles,
     selectedIndex,
@@ -210,6 +219,7 @@ export function FeedLayout({
     onToggleReadLater: handleToggleReadLater,
     onOpenOriginal: handleOpenOriginal,
     onExtractContent: handleExtractContent,
+    onToggleFullscreen: handleToggleFullscreen,
     enabled: !isLoading && articles.length > 0,
   })
 
@@ -257,7 +267,7 @@ export function FeedLayout({
       <ResizableHandle withHandle />
 
       <ResizablePanel defaultSize={60}>
-        {selectedArticle ? (
+        {selectedArticle && !isFullscreen ? (
           <ArticleReader
             article={selectedArticle}
             onToggleStar={handleToggleStar}
@@ -273,6 +283,19 @@ export function FeedLayout({
           </div>
         )}
       </ResizablePanel>
+
+      <ArticleModal
+        article={selectedArticle}
+        open={isFullscreen && selectedArticle !== null}
+        onOpenChange={(open) => {
+          if (!open) setIsFullscreen(false)
+        }}
+        onToggleStar={() => handleToggleStar()}
+        onToggleReadLater={() => handleToggleReadLater()}
+        onOpenOriginal={() => handleOpenOriginal()}
+        onExtractContent={() => handleExtractContent()}
+        isExtracting={isExtracting}
+      />
     </ResizablePanelGroup>
   )
 }
