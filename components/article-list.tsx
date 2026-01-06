@@ -1,0 +1,42 @@
+"use client"
+
+import * as React from "react"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import { ArticleRow } from "@/components/article-row"
+import { ArticleListEmpty } from "@/components/article-list-empty"
+import type { ArticleWithFeed } from "@/lib/db/queries/articles"
+
+interface ArticleListProps {
+  articles: ArticleWithFeed[]
+  selectedId?: number | null
+  onSelect?: (article: ArticleWithFeed) => void
+  emptyMessage?: string
+  emptyAction?: React.ReactNode
+}
+
+export function ArticleList({
+  articles,
+  selectedId,
+  onSelect,
+  emptyMessage,
+  emptyAction,
+}: ArticleListProps) {
+  if (articles.length === 0) {
+    return <ArticleListEmpty message={emptyMessage} action={emptyAction} />
+  }
+
+  return (
+    <ScrollArea className="h-full">
+      <div className="flex flex-col">
+        {articles.map((article) => (
+          <ArticleRow
+            key={article.id}
+            article={article}
+            isSelected={selectedId === article.id}
+            onClick={() => onSelect?.(article)}
+          />
+        ))}
+      </div>
+    </ScrollArea>
+  )
+}

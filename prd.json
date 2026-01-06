@@ -399,7 +399,7 @@
         "Render scrollable list with ScrollArea",
         "Handle empty state"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F029",
@@ -415,7 +415,7 @@
         "Show feed name and preview text on second line",
         "Highlight selected row"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F030",
@@ -440,7 +440,7 @@
         "Show appropriate message based on view (no unread, no starred, etc.)",
         "Include helpful action (add feeds, etc.)"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F032",
