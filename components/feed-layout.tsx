@@ -40,8 +40,23 @@ export function FeedLayout({
 }: FeedLayoutProps) {
   const [selectedArticle, setSelectedArticle] = React.useState<ArticleWithFeed | null>(null)
 
-  const handleArticleSelect = React.useCallback((article: ArticleWithFeed) => {
+  const handleArticleSelect = React.useCallback(async (article: ArticleWithFeed) => {
     setSelectedArticle(article)
+
+    if (!article.isRead) {
+      try {
+        await fetch(`/api/articles/${article.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isRead: true }),
+        })
+        setSelectedArticle((prev) =>
+          prev ? { ...prev, isRead: true, readAt: new Date() } : null
+        )
+      } catch (error) {
+        console.error("Failed to mark as read:", error)
+      }
+    }
   }, [])
 
   const handleToggleStar = React.useCallback(async () => {

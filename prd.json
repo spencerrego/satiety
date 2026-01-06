@@ -583,7 +583,7 @@
         "Update UI to reflect read state",
         "Update unread count in sidebar"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F043",
@@ -596,7 +596,7 @@
         "Update UI to reflect starred state",
         "Show toast notification"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F044",
@@ -609,7 +609,7 @@
         "Update UI to reflect read later state",
         "Show toast notification"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F045",
@@ -621,7 +621,7 @@
         "Click opens article.url in new tab",
         "Works with keyboard shortcut (v)"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F046",
