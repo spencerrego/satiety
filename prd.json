@@ -221,7 +221,7 @@
         "Trigger initial article fetch",
         "Return created feed"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F016",
@@ -233,7 +233,7 @@
         "Implement GET handler",
         "Return feed with metadata and unread count"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F017",
@@ -245,7 +245,7 @@
         "Allow updating title, folderId, position",
         "Return updated feed"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F018",
@@ -257,7 +257,7 @@
         "Delete feed and cascade delete all articles",
         "Return success response"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F019",
@@ -273,7 +273,7 @@
         "Update lastFetchedAt timestamp",
         "Return count of new articles"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F020",
@@ -288,7 +288,7 @@
         "Implement PATCH to update folder",
         "Implement DELETE to delete folder (set feeds folderId to null)"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F021",
@@ -304,7 +304,7 @@
         "Add submit button to create feed",
         "Show error state if feed discovery fails"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F022",
