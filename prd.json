@@ -141,7 +141,7 @@
         "Add SidebarInset for main content area",
         "Verify layout renders with proper spacing"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F010",
